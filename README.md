@@ -144,402 +144,104 @@ flowchart LR
 
 ![Usecase-highlevel](./images/Usecase-highlevel.png)
 
-## Feature Use Cases
+## Use Case Diagrams
 
 ### Core HR
-
-```mermaid
-flowchart LR
-    classDef default fill:#f8fafc,stroke:#cbd5e1,color:#111;
-    classDef module fill:#fca5a5,stroke:#ef4444,color:#111,font-weight:bold;
-    classDef feature fill:#ffffff,stroke:#f59e0b,color:#111,font-weight:bold;
-
-    CORE_HR["Core HR<br/>21 Use Cases"]
-
-    CORE_HR --> Employee["Employee<br/>6 Use Cases"]
-    CORE_HR --> Documents["Documents<br/>5 Use Cases"]
-    CORE_HR --> Organization["Organization<br/>5 Use Cases"]
-    CORE_HR --> EmployeeExperience["Employee Experience<br/>5 Use Cases"]
-
-    Employee --> E1["Create Employee Profile"]
-    Employee --> E2["View Employee Profile"]
-    Employee --> E3["Update Employee Profile"]
-    Employee --> E4["Transfer Employee"]
-    Employee --> E5["Deactivate Employee"]
-    Employee --> E6["View Employment History"]
-
-    Documents --> DOC1["Upload Document"]
-    Documents --> DOC2["View Document"]
-    Documents --> DOC3["Update Document"]
-    Documents --> DOC4["Request Electronic Signature"]
-    Documents --> DOC5["Archive Document"]
-
-    Organization --> O1["Create Department"]
-    Organization --> O2["Create Position"]
-    Organization --> O3["Assign Reporting Manager"]
-    Organization --> O4["View Organization Chart"]
-    Organization --> O5["Update Organization Structure"]
-
-    EmployeeExperience --> EE1["Publish Announcement"]
-    EmployeeExperience --> EE2["Submit Employee Feedback"]
-    EmployeeExperience --> EE3["Conduct Employee Survey"]
-    EmployeeExperience --> EE4["View Company Directory"]
-    EmployeeExperience --> EE5["Recognize Colleague"]
-
-    class CORE_HR module;
-    class Employee,Documents,Organization,EmployeeExperience feature;
-```
+1. ![Announce](./images/use-case-diagrams/CoreHR/anounce.png)
+2. ![Create Position](./images/use-case-diagrams/CoreHR/create-position.png)
+3. ![Department Manage](./images/use-case-diagrams/CoreHR/department-manage.png)
+4. ![Directory](./images/use-case-diagrams/CoreHR/directory.png)
+5. ![Manage Profile](./images/use-case-diagrams/CoreHR/manage-profile.png)
+6. ![Org Chart](./images/use-case-diagrams/CoreHR/org-chart.png)
+7. ![Update Profile](./images/use-case-diagrams/CoreHR/update-profile.png)
+8. ![Upload Doc](./images/use-case-diagrams/CoreHR/upload-doc.png)
+9. ![View Document](./images/use-case-diagrams/CoreHR/view-document.png)
+10. ![View Profile](./images/use-case-diagrams/CoreHR/view-profile.png)
 
 ### Workforce Tracking
-
-```mermaid
-flowchart LR
-    classDef default fill:#f8fafc,stroke:#cbd5e1,color:#111;
-    classDef module fill:#67e8f9,stroke:#0891b2,color:#111,font-weight:bold;
-    classDef feature fill:#ffffff,stroke:#f59e0b,color:#111,font-weight:bold;
-
-    TRACKING["Workforce Tracking<br/>20 Use Cases"]
-
-    TRACKING --> ActivityMonitoring["Activity Monitoring<br/>5 Use Cases"]
-    TRACKING --> ComputerMonitoring["Computer Monitoring<br/>5 Use Cases"]
-    TRACKING --> LocationTracking["Location Tracking<br/>5 Use Cases"]
-    TRACKING --> FieldOperations["Field Operations<br/>5 Use Cases"]
-
-    ActivityMonitoring --> AM1["Start Activity Tracking"]
-    ActivityMonitoring --> AM2["Stop Activity Tracking"]
-    ActivityMonitoring --> AM3["View Activity Timeline"]
-    ActivityMonitoring --> AM4["Measure Activity Level"]
-    ActivityMonitoring --> AM5["Review Productivity Summary"]
-
-    ComputerMonitoring --> CM1["Capture Screenshot"]
-    ComputerMonitoring --> CM2["Track Application Usage"]
-    ComputerMonitoring --> CM3["Track Website Usage"]
-    ComputerMonitoring --> CM4["Configure Monitoring Policy"]
-    ComputerMonitoring --> CM5["Review Computer Activity"]
-
-    LocationTracking --> LT1["Start Location Tracking"]
-    LocationTracking --> LT2["View Employee Location"]
-    LocationTracking --> LT3["Create Geofence"]
-    LocationTracking --> LT4["Detect Geofence Entry"]
-    LocationTracking --> LT5["View Location History"]
-
-    FieldOperations --> FO1["Assign Field Job"]
-    FieldOperations --> FO2["View Field Schedule"]
-    FieldOperations --> FO3["Check In at Job Site"]
-    FieldOperations --> FO4["Submit Field Report"]
-    FieldOperations --> FO5["Verify Field Visit"]
-
-    class TRACKING module;
-    class ActivityMonitoring,ComputerMonitoring,LocationTracking,FieldOperations feature;
-```
+11. ![Assign Job](./images/use-case-diagrams/Workforce/asign-job.png)
+12. ![Review Activity](./images/use-case-diagrams/Workforce/review-activity.png)
+13. ![Review Productivity](./images/use-case-diagrams/Workforce/review-productivity.png)
+14. ![Start Tracking](./images/use-case-diagrams/Workforce/start-tracking.png)
+15. ![Submit Report](./images/use-case-diagrams/Workforce/submit-report.png)
+16. ![Track App](./images/use-case-diagrams/Workforce/track-app.png)
+17. ![Track Location](./images/use-case-diagrams/Workforce/track-location.png)
+18. ![View Location](./images/use-case-diagrams/Workforce/view-location.png)
 
 ### Recruitment
-
-```mermaid
-flowchart LR
-    classDef default fill:#f8fafc,stroke:#cbd5e1,color:#111;
-    classDef module fill:#fdba74,stroke:#f97316,color:#111,font-weight:bold;
-    classDef feature fill:#ffffff,stroke:#f59e0b,color:#111,font-weight:bold;
-
-    RECRUITMENT["Recruitment<br/>16 Use Cases"]
-
-    RECRUITMENT --> Hiring["Hiring<br/>7 Use Cases"]
-    RECRUITMENT --> Communication["Communication<br/>4 Use Cases"]
-    RECRUITMENT --> Onboarding["Onboarding<br/>5 Use Cases"]
-
-    Hiring --> H1["Create Job Requisition"]
-    Hiring --> H2["Approve Job Requisition"]
-    Hiring --> H3["Publish Job Opening"]
-    Hiring --> H4["Receive Application"]
-    Hiring --> H5["Screen Candidate"]
-    Hiring --> H6["Schedule Interview"]
-    Hiring --> H7["Create Job Offer"]
-
-    Communication --> C1["Send Candidate Email"]
-    Communication --> C2["Configure Email Template"]
-    Communication --> C3["Record Candidate Communication"]
-    Communication --> C4["Send Interview Reminder"]
-
-    Onboarding --> ON1["Create Onboarding Plan"]
-    Onboarding --> ON2["Assign Onboarding Task"]
-    Onboarding --> ON3["Submit New Hire Document"]
-    Onboarding --> ON4["Track Onboarding Progress"]
-    Onboarding --> ON5["Complete Onboarding"]
-
-    class RECRUITMENT module;
-    class Hiring,Communication,Onboarding feature;
-```
+19. ![Complete Onboard](./images/use-case-diagrams/Recruitment/complete-onboard.png)
+20. ![Create Job](./images/use-case-diagrams/Recruitment/create-job.png)
+21. ![Create Offer](./images/use-case-diagrams/Recruitment/create-offer.png)
+22. ![Create Onboarding Plan](./images/use-case-diagrams/Recruitment/create-onboarding-plan.png)
+23. ![Publish Job](./images/use-case-diagrams/Recruitment/publish-job.png)
+24. ![Record Communication](./images/use-case-diagrams/Recruitment/record-comunication.png)
+25. ![Screen](./images/use-case-diagrams/Recruitment/screen.png)
+26. ![Send Mail](./images/use-case-diagrams/Recruitment/send-mail.png)
 
 ### Time & Attendance
-
-```mermaid
-flowchart LR
-    classDef default fill:#f8fafc,stroke:#cbd5e1,color:#111;
-    classDef module fill:#86efac,stroke:#16a34a,color:#111,font-weight:bold;
-    classDef feature fill:#ffffff,stroke:#f59e0b,color:#111,font-weight:bold;
-
-    TIME_ATTENDANCE["Time & Attendance<br/>21 Use Cases"]
-
-    TIME_ATTENDANCE --> Attendance["Attendance<br/>5 Use Cases"]
-    TIME_ATTENDANCE --> TimeManagement["Time Management<br/>5 Use Cases"]
-    TIME_ATTENDANCE --> Scheduling["Scheduling<br/>5 Use Cases"]
-    TIME_ATTENDANCE --> Leave["Leave<br/>6 Use Cases"]
-
-    Attendance --> AT1["Check In"]
-    Attendance --> AT2["Check Out"]
-    Attendance --> AT3["View Attendance Record"]
-    Attendance --> AT4["Correct Attendance Record"]
-    Attendance --> AT5["Approve Attendance Correction"]
-
-    TimeManagement --> TM1["Create Timesheet"]
-    TimeManagement --> TM2["Record Working Time"]
-    TimeManagement --> TM3["Submit Timesheet"]
-    TimeManagement --> TM4["Approve Timesheet"]
-    TimeManagement --> TM5["View Overtime"]
-
-    Scheduling --> SC1["Create Work Schedule"]
-    Scheduling --> SC2["Assign Shift"]
-    Scheduling --> SC3["Update Shift"]
-    Scheduling --> SC4["Request Shift Change"]
-    Scheduling --> SC5["Approve Shift Change"]
-
-    Leave --> L1["Configure Leave Policy"]
-    Leave --> L2["Request Leave"]
-    Leave --> L3["Approve Leave Request"]
-    Leave --> L4["Reject Leave Request"]
-    Leave --> L5["Cancel Leave Request"]
-    Leave --> L6["View Leave Balance"]
-
-    class TIME_ATTENDANCE module;
-    class Attendance,TimeManagement,Scheduling,Leave feature;
-```
+27. ![Approve Leave](./images/use-case-diagrams/Time%20&%20Attendance/approve-leave.png)
+28. ![Approve Timesheet](./images/use-case-diagrams/Time%20&%20Attendance/approve-timesheet.png)
+29. ![Check Attendance](./images/use-case-diagrams/Time%20&%20Attendance/check-attendance.png)
+30. ![Check Out](./images/use-case-diagrams/Time%20&%20Attendance/check-out.png)
+31. ![Manage Schedule](./images/use-case-diagrams/Time%20&%20Attendance/manage-schedule.png)
+32. ![Request Leave](./images/use-case-diagrams/Time%20&%20Attendance/request-leave.png)
+33. ![Shift Attendance](./images/use-case-diagrams/Time%20&%20Attendance/shift-attendance.png)
+34. ![System](./images/use-case-diagrams/Time%20&%20Attendance/system.png)
+35. ![Timesheet Manage](./images/use-case-diagrams/Time%20&%20Attendance/timesheet-manage.png)
+36. ![View Leave](./images/use-case-diagrams/Time%20&%20Attendance/view-leave.png)
 
 ### Payroll & Benefits
-
-```mermaid
-flowchart LR
-    classDef default fill:#f8fafc,stroke:#cbd5e1,color:#111;
-    classDef module fill:#f87171,stroke:#dc2626,color:#111,font-weight:bold;
-    classDef feature fill:#ffffff,stroke:#f59e0b,color:#111,font-weight:bold;
-
-    PAYROLL_BENEFITS["Payroll & Benefits<br/>16 Use Cases"]
-
-    PAYROLL_BENEFITS --> Payroll["Payroll<br/>6 Use Cases"]
-    PAYROLL_BENEFITS --> Benefits["Benefits<br/>5 Use Cases"]
-    PAYROLL_BENEFITS --> Compensation["Compensation<br/>5 Use Cases"]
-
-    Payroll --> P1["Configure Payroll Cycle"]
-    Payroll --> P2["Calculate Payroll"]
-    Payroll --> P3["Review Payroll"]
-    Payroll --> P4["Approve Payroll"]
-    Payroll --> P5["Generate Payslip"]
-    Payroll --> P6["Process Payroll Payment"]
-
-    Benefits --> B1["Create Benefit Plan"]
-    Benefits --> B2["Assign Employee Benefit"]
-    Benefits --> B3["Enroll in Benefit"]
-    Benefits --> B4["Update Benefit Enrollment"]
-    Benefits --> B5["View Benefit Summary"]
-
-    Compensation --> CP1["Define Salary Structure"]
-    Compensation --> CP2["Manage Salary Band"]
-    Compensation --> CP3["Create Compensation Plan"]
-    Compensation --> CP4["Approve Salary Adjustment"]
-    Compensation --> CP5["View Compensation History"]
-
-    class PAYROLL_BENEFITS module;
-    class Payroll,Benefits,Compensation feature;
-```
+37. ![Approve Adjustment](./images/use-case-diagrams/Payroll%20&%20Benefits/approve-adjustment.png)
+38. ![Approve](./images/use-case-diagrams/Payroll%20&%20Benefits/approve.png)
+39. ![Calculate](./images/use-case-diagrams/Payroll%20&%20Benefits/caculate.png)
+40. ![Compensation Plan](./images/use-case-diagrams/Payroll%20&%20Benefits/compenstion-plan.png)
+41. ![Create Plan](./images/use-case-diagrams/Payroll%20&%20Benefits/create-plan.png)
+42. ![Define Structure](./images/use-case-diagrams/Payroll%20&%20Benefits/define-structure.png)
+43. ![Enrollment](./images/use-case-diagrams/Payroll%20&%20Benefits/errollment.png)
+44. ![Payslip](./images/use-case-diagrams/Payroll%20&%20Benefits/payslip.png)
 
 ### Performance
-
-```mermaid
-flowchart LR
-    classDef default fill:#f8fafc,stroke:#cbd5e1,color:#111;
-    classDef module fill:#7dd3fc,stroke:#0284c7,color:#111,font-weight:bold;
-    classDef feature fill:#ffffff,stroke:#f59e0b,color:#111,font-weight:bold;
-
-    PERFORMANCE["Performance<br/>22 Use Cases"]
-
-    PERFORMANCE --> Reviews["Reviews<br/>5 Use Cases"]
-    PERFORMANCE --> Goals["Goals<br/>5 Use Cases"]
-    PERFORMANCE --> Coaching["Coaching<br/>4 Use Cases"]
-    PERFORMANCE --> Recognition["Recognition<br/>4 Use Cases"]
-    PERFORMANCE --> Insights["Insights<br/>4 Use Cases"]
-
-    Reviews --> RV1["Create Review Cycle"]
-    Reviews --> RV2["Assign Performance Review"]
-    Reviews --> RV3["Complete Self Review"]
-    Reviews --> RV4["Complete Manager Review"]
-    Reviews --> RV5["Finalize Performance Review"]
-
-    Goals --> GO1["Create Goal"]
-    Goals --> GO2["Assign Goal"]
-    Goals --> GO3["Update Goal Progress"]
-    Goals --> GO4["Review Goal"]
-    Goals --> GO5["Close Goal"]
-
-    Coaching --> CO1["Schedule One-on-One Meeting"]
-    Coaching --> CO2["Record Coaching Note"]
-    Coaching --> CO3["Create Development Plan"]
-    Coaching --> CO4["Track Development Progress"]
-
-    Recognition --> RE1["Send Employee Recognition"]
-    Recognition --> RE2["Create Recognition Program"]
-    Recognition --> RE3["Award Employee"]
-    Recognition --> RE4["View Recognition History"]
-
-    Insights --> IN1["View Performance Dashboard"]
-    Insights --> IN2["Compare Employee Performance"]
-    Insights --> IN3["Identify Performance Trend"]
-    Insights --> IN4["Generate Performance Report"]
-
-    class PERFORMANCE module;
-    class Reviews,Goals,Coaching,Recognition,Insights feature;
-```
+45. ![Complete Managee Review](./images/use-case-diagrams/Performance/compelete-managee-review.png)
+46. ![Complete Self Review](./images/use-case-diagrams/Performance/complete-self-review.png)
+47. ![Create Dev Plan](./images/use-case-diagrams/Performance/create-dev-plan.png)
+48. ![Create Goal](./images/use-case-diagrams/Performance/create-goal.png)
+49. ![Meeting](./images/use-case-diagrams/Performance/meeting.png)
+50. ![Review Goal](./images/use-case-diagrams/Performance/review-goal.png)
+51. ![Review](./images/use-case-diagrams/Performance/review.png)
+52. ![Send Recognition](./images/use-case-diagrams/Performance/send-recogition.png)
+53. ![Update Goal](./images/use-case-diagrams/Performance/update-goal.png)
+54. ![View Dashboard](./images/use-case-diagrams/Performance/view-dashboard.png)
 
 ### Platform
-
-```mermaid
-flowchart LR
-    classDef default fill:#f8fafc,stroke:#cbd5e1,color:#111;
-    classDef module fill:#5eead4,stroke:#0f766e,color:#111,font-weight:bold;
-    classDef feature fill:#ffffff,stroke:#f59e0b,color:#111,font-weight:bold;
-
-    PLATFORM["Platform<br/>17 Use Cases"]
-
-    PLATFORM --> Integration["Integration<br/>4 Use Cases"]
-    PLATFORM --> Authentication["Authentication<br/>5 Use Cases"]
-    PLATFORM --> Mobile["Mobile<br/>4 Use Cases"]
-    PLATFORM --> Notifications["Notifications<br/>4 Use Cases"]
-
-    Integration --> I1["Connect External System"]
-    Integration --> I2["Configure API Integration"]
-    Integration --> I3["Import Data"]
-    Integration --> I4["Export Data"]
-
-    Authentication --> A1["Log In"]
-    Authentication --> A2["Log Out"]
-    Authentication --> A3["Reset Password"]
-    Authentication --> A4["Manage User Roles"]
-    Authentication --> A5["Configure Multi-Factor Authentication"]
-
-    Mobile --> M1["Access Mobile Application"]
-    Mobile --> M2["View Mobile Dashboard"]
-    Mobile --> M3["Submit Mobile Request"]
-    Mobile --> M4["Receive Push Notification"]
-
-    Notifications --> N1["Create Notification"]
-    Notifications --> N2["Configure Notification Template"]
-    Notifications --> N3["Send Notification"]
-    Notifications --> N4["Manage Notification Preferences"]
-
-    class PLATFORM module;
-    class Integration,Authentication,Mobile,Notifications feature;
-```
+55. ![Access Mobile](./images/use-case-diagrams/Platform/access-mobile.png)
+56. ![Config](./images/use-case-diagrams/Platform/config.png)
+57. ![Connect](./images/use-case-diagrams/Platform/connect.png)
+58. ![Login](./images/use-case-diagrams/Platform/login.png)
+59. ![Logout](./images/use-case-diagrams/Platform/logout.png)
+60. ![Manage Role](./images/use-case-diagrams/Platform/manage-role.png)
+61. ![Receive Noti](./images/use-case-diagrams/Platform/receive-noti.png)
+62. ![Send Noti](./images/use-case-diagrams/Platform/send-noti.png)
 
 ### Compliance
-
-```mermaid
-flowchart LR
-    classDef default fill:#f8fafc,stroke:#cbd5e1,color:#111;
-    classDef module fill:#a7f3d0,stroke:#15803d,color:#111,font-weight:bold;
-    classDef feature fill:#ffffff,stroke:#f59e0b,color:#111,font-weight:bold;
-
-    COMPLIANCE["Compliance<br/>13 Use Cases"]
-
-    COMPLIANCE --> ComplianceFeature["Compliance Management<br/>4 Use Cases"]
-    COMPLIANCE --> Governance["Governance<br/>4 Use Cases"]
-    COMPLIANCE --> Security["Security<br/>5 Use Cases"]
-
-    ComplianceFeature --> C1["Define Compliance Policy"]
-    ComplianceFeature --> C2["Assign Compliance Training"]
-    ComplianceFeature --> C3["Track Compliance Status"]
-    ComplianceFeature --> C4["Generate Compliance Report"]
-
-    Governance --> G1["Define Governance Rule"]
-    Governance --> G2["Manage Approval Workflow"]
-    Governance --> G3["Maintain Audit Log"]
-    Governance --> G4["Review Policy Violation"]
-
-    Security --> S1["Manage Access Permission"]
-    Security --> S2["Configure Security Policy"]
-    Security --> S3["Monitor Security Event"]
-    Security --> S4["Manage Data Privacy"]
-    Security --> S5["Review Access History"]
-
-    class COMPLIANCE module;
-    class ComplianceFeature,Governance,Security feature;
-```
+63. ![Approval](./images/use-case-diagrams/Compliance/approval.png)
+64. ![Government](./images/use-case-diagrams/Compliance/gorverment.png)
+65. ![Permission](./images/use-case-diagrams/Compliance/permission.png)
+66. ![Policy](./images/use-case-diagrams/Compliance/policy.png)
+67. ![Security](./images/use-case-diagrams/Compliance/security.png)
+68. ![Status](./images/use-case-diagrams/Compliance/status.png)
 
 ### Analytics
-
-```mermaid
-flowchart LR
-    classDef default fill:#f8fafc,stroke:#cbd5e1,color:#111;
-    classDef module fill:#fdba74,stroke:#ea580c,color:#111,font-weight:bold;
-    classDef feature fill:#ffffff,stroke:#f59e0b,color:#111,font-weight:bold;
-
-    ANALYTICS["Analytics<br/>14 Use Cases"]
-
-    ANALYTICS --> Reporting["Reporting<br/>5 Use Cases"]
-    ANALYTICS --> Dashboards["Dashboards<br/>4 Use Cases"]
-    ANALYTICS --> AnalyticsFeature["Data Analytics<br/>5 Use Cases"]
-
-    Reporting --> R1["Create Report"]
-    Reporting --> R2["Configure Report Filter"]
-    Reporting --> R3["Schedule Report"]
-    Reporting --> R4["Export Report"]
-    Reporting --> R5["Share Report"]
-
-    Dashboards --> D1["View Dashboard"]
-    Dashboards --> D2["Create Dashboard"]
-    Dashboards --> D3["Configure Dashboard Widget"]
-    Dashboards --> D4["Set Dashboard Permission"]
-
-    AnalyticsFeature --> AN1["Analyze Workforce Data"]
-    AnalyticsFeature --> AN2["Analyze Attendance Data"]
-    AnalyticsFeature --> AN3["Analyze Performance Data"]
-    AnalyticsFeature --> AN4["Analyze Payroll Data"]
-    AnalyticsFeature --> AN5["View Predictive Insight"]
-
-    class ANALYTICS module;
-    class Reporting,Dashboards,AnalyticsFeature feature;
-```
+69. ![Analyze](./images/use-case-diagrams/Analytics/analyze.png)
+70. ![Create Dashboard](./images/use-case-diagrams/Analytics/create-dashboard.png)
+71. ![Create Report](./images/use-case-diagrams/Analytics/create-report.png)
+72. ![Export](./images/use-case-diagrams/Analytics/export.png)
+73. ![View Dashboard](./images/use-case-diagrams/Analytics/view-dashboard.png)
+74. ![Workforce](./images/use-case-diagrams/Analytics/workforce.png)
 
 ### Projects
-
-```mermaid
-flowchart LR
-    classDef default fill:#f8fafc,stroke:#cbd5e1,color:#111;
-    classDef module fill:#d8b4fe,stroke:#9333ea,color:#111,font-weight:bold;
-    classDef feature fill:#ffffff,stroke:#f59e0b,color:#111,font-weight:bold;
-
-    PROJECTS["Projects<br/>16 Use Cases"]
-
-    PROJECTS --> ProjectManagement["Project Management<br/>6 Use Cases"]
-    PROJECTS --> ResourceManagement["Resource Management<br/>5 Use Cases"]
-    PROJECTS --> FinancialControl["Financial Control<br/>5 Use Cases"]
-
-    ProjectManagement --> PM1["Create Project"]
-    ProjectManagement --> PM2["Update Project"]
-    ProjectManagement --> PM3["Assign Project Member"]
-    ProjectManagement --> PM4["Create Task"]
-    ProjectManagement --> PM5["Track Project Progress"]
-    ProjectManagement --> PM6["Close Project"]
-
-    ResourceManagement --> RM1["View Resource Availability"]
-    ResourceManagement --> RM2["Allocate Resource"]
-    ResourceManagement --> RM3["Reassign Resource"]
-    ResourceManagement --> RM4["Track Resource Workload"]
-    ResourceManagement --> RM5["Release Resource"]
-
-    FinancialControl --> FC1["Define Project Budget"]
-    FinancialControl --> FC2["Record Project Expense"]
-    FinancialControl --> FC3["Track Project Cost"]
-    FinancialControl --> FC4["Approve Project Expense"]
-    FinancialControl --> FC5["Generate Financial Report"]
-
-    class PROJECTS module;
-    class ProjectManagement,ResourceManagement,FinancialControl feature;
-```
+75. ![Allocate](./images/use-case-diagrams/Projects/allocate.png)
+76. ![Assign](./images/use-case-diagrams/Projects/assign.png)
+77. ![Create](./images/use-case-diagrams/Projects/create.png)
+78. ![Track Project](./images/use-case-diagrams/Projects/track-project.png)
+79. ![Track](./images/use-case-diagrams/Projects/track.png)
+80. ![View](./images/use-case-diagrams/Projects/view.png)

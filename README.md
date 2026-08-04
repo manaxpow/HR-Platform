@@ -144,104 +144,162 @@ flowchart LR
 
 ![Usecase-highlevel](./images/Usecase-highlevel.png)
 
+## Swimlane Diagrams
+
+### Core HR
+![Employee Lifecycle](./images/swim-lane/employee-lifecycle.png)
+
+### Workforce Tracking
+![Workforce](./images/swim-lane/workforce.png)
+
+### Recruitment
+![Recruitment Hiring](./images/swim-lane/recruitment-hiring.png)
+
+### Time & Attendance
+![Attendance Leave](./images/swim-lane/attendance-leave.png)
+
+### Payroll & Benefits
+![Payroll](./images/swim-lane/payroll.png)
+
+### Performance
+![Performance](./images/swim-lane/performance.png)
+
+### Platform
+![User Access](./images/swim-lane/user-access.png)
+
+### Compliance
+![Compliance](./images/swim-lane/compliance.png)
+
+### Analytics
+![Analyze Report](./images/swim-lane/analyze-report.png)
+
+### Projects
+![Project Management](./images/swim-lane/project-management.png)
+
 ## Use Case Diagrams
 
 ### Core HR
-1. ![Announce](./images/use-case-diagrams/CoreHR/anounce.png)
-2. ![Create Position](./images/use-case-diagrams/CoreHR/create-position.png)
-3. ![Department Manage](./images/use-case-diagrams/CoreHR/department-manage.png)
-4. ![Directory](./images/use-case-diagrams/CoreHR/directory.png)
-5. ![Manage Profile](./images/use-case-diagrams/CoreHR/manage-profile.png)
-6. ![Org Chart](./images/use-case-diagrams/CoreHR/org-chart.png)
-7. ![Update Profile](./images/use-case-diagrams/CoreHR/update-profile.png)
-8. ![Upload Doc](./images/use-case-diagrams/CoreHR/upload-doc.png)
-9. ![View Document](./images/use-case-diagrams/CoreHR/view-document.png)
-10. ![View Profile](./images/use-case-diagrams/CoreHR/view-profile.png)
+1. ![Create Employee Profile](./images/use-cases/hr-platform-80-use-case-diagrams/Core%20HR/Employee/01-create-employee-profile.png)
+2. ![View Employee Profile](./images/use-cases/hr-platform-80-use-case-diagrams/Core%20HR/Employee/02-view-employee-profile.png)
+3. ![Update Employee Profile](./images/use-cases/hr-platform-80-use-case-diagrams/Core%20HR/Employee/03-update-employee-profile.png)
+
+4. ![Upload Document](./images/use-cases/hr-platform-80-use-case-diagrams/Core%20HR/Documents/04-upload-document.png)
+5. ![View Document](./images/use-cases/hr-platform-80-use-case-diagrams/Core%20HR/Documents/05-view-document.png)
+
+6. ![Create Department](./images/use-cases/hr-platform-80-use-case-diagrams/Core%20HR/Organization/06-create-department.png)
+7. ![Create Position](./images/use-cases/hr-platform-80-use-case-diagrams/Core%20HR/Organization/07-create-position.png)
+8. ![View Organization Chart](./images/use-cases/hr-platform-80-use-case-diagrams/Core%20HR/Organization/08-view-organization-chart.png)
+
+9. ![Publish Announcement](./images/use-cases/hr-platform-80-use-case-diagrams/Core%20HR/Employee%20Experience/09-publish-announcement.png)
+10. ![View Company Directory](./images/use-cases/hr-platform-80-use-case-diagrams/Core%20HR/Employee%20Experience/10-view-company-directory.png)
 
 ### Workforce Tracking
-11. ![Assign Job](./images/use-case-diagrams/Workforce/asign-job.png)
-12. ![Review Activity](./images/use-case-diagrams/Workforce/review-activity.png)
-13. ![Review Productivity](./images/use-case-diagrams/Workforce/review-productivity.png)
-14. ![Start Tracking](./images/use-case-diagrams/Workforce/start-tracking.png)
-15. ![Submit Report](./images/use-case-diagrams/Workforce/submit-report.png)
-16. ![Track App](./images/use-case-diagrams/Workforce/track-app.png)
-17. ![Track Location](./images/use-case-diagrams/Workforce/track-location.png)
-18. ![View Location](./images/use-case-diagrams/Workforce/view-location.png)
+11. ![Start Activity Tracking](./images/use-cases/hr-platform-80-use-case-diagrams/Workforce%20Tracking/Activity%20Monitoring/11-start-activity-tracking.png)
+12. ![Review Productivity Summary](./images/use-cases/hr-platform-80-use-case-diagrams/Workforce%20Tracking/Activity%20Monitoring/12-review-productivity-summary.png)
+
+13. ![Track Application Usage](./images/use-cases/hr-platform-80-use-case-diagrams/Workforce%20Tracking/Computer%20Monitoring/13-track-application-usage.png)
+14. ![Review Computer Activity](./images/use-cases/hr-platform-80-use-case-diagrams/Workforce%20Tracking/Computer%20Monitoring/14-review-computer-activity.png)
+
+15. ![Start Location Tracking](./images/use-cases/hr-platform-80-use-case-diagrams/Workforce%20Tracking/Location%20Tracking/15-start-location-tracking.png)
+16. ![View Employee Location](./images/use-cases/hr-platform-80-use-case-diagrams/Workforce%20Tracking/Location%20Tracking/16-view-employee-location.png)
+
+17. ![Assign Field Job](./images/use-cases/hr-platform-80-use-case-diagrams/Workforce%20Tracking/Field%20Operations/17-assign-field-job.png)
+18. ![Submit Field Report](./images/use-cases/hr-platform-80-use-case-diagrams/Workforce%20Tracking/Field%20Operations/18-submit-field-report.png)
 
 ### Recruitment
-19. ![Complete Onboard](./images/use-case-diagrams/Recruitment/complete-onboard.png)
-20. ![Create Job](./images/use-case-diagrams/Recruitment/create-job.png)
-21. ![Create Offer](./images/use-case-diagrams/Recruitment/create-offer.png)
-22. ![Create Onboarding Plan](./images/use-case-diagrams/Recruitment/create-onboarding-plan.png)
-23. ![Publish Job](./images/use-case-diagrams/Recruitment/publish-job.png)
-24. ![Record Communication](./images/use-case-diagrams/Recruitment/record-comunication.png)
-25. ![Screen](./images/use-case-diagrams/Recruitment/screen.png)
-26. ![Send Mail](./images/use-case-diagrams/Recruitment/send-mail.png)
+19. ![Create Job Requisition](./images/use-cases/hr-platform-80-use-case-diagrams/Recruitment/Hiring/19-create-job-requisition.png)
+20. ![Publish Job Opening](./images/use-cases/hr-platform-80-use-case-diagrams/Recruitment/Hiring/20-publish-job-opening.png)
+21. ![Screen Candidate](./images/use-cases/hr-platform-80-use-case-diagrams/Recruitment/Hiring/21-screen-candidate.png)
+22. ![Create Job Offer](./images/use-cases/hr-platform-80-use-case-diagrams/Recruitment/Hiring/22-create-job-offer.png)
+
+23. ![Send Candidate Email](./images/use-cases/hr-platform-80-use-case-diagrams/Recruitment/Communication/23-send-candidate-email.png)
+24. ![Record Candidate Communication](./images/use-cases/hr-platform-80-use-case-diagrams/Recruitment/Communication/24-record-candidate-communication.png)
+
+25. ![Create Onboarding Plan](./images/use-cases/hr-platform-80-use-case-diagrams/Recruitment/Onboarding/25-create-onboarding-plan.png)
+26. ![Complete Onboarding](./images/use-cases/hr-platform-80-use-case-diagrams/Recruitment/Onboarding/26-complete-onboarding.png)
 
 ### Time & Attendance
-27. ![Approve Leave](./images/use-case-diagrams/Time%20&%20Attendance/approve-leave.png)
-28. ![Approve Timesheet](./images/use-case-diagrams/Time%20&%20Attendance/approve-timesheet.png)
-29. ![Check Attendance](./images/use-case-diagrams/Time%20&%20Attendance/check-attendance.png)
-30. ![Check Out](./images/use-case-diagrams/Time%20&%20Attendance/check-out.png)
-31. ![Manage Schedule](./images/use-case-diagrams/Time%20&%20Attendance/manage-schedule.png)
-32. ![Request Leave](./images/use-case-diagrams/Time%20&%20Attendance/request-leave.png)
-33. ![Shift Attendance](./images/use-case-diagrams/Time%20&%20Attendance/shift-attendance.png)
-34. ![System](./images/use-case-diagrams/Time%20&%20Attendance/system.png)
-35. ![Timesheet Manage](./images/use-case-diagrams/Time%20&%20Attendance/timesheet-manage.png)
-36. ![View Leave](./images/use-case-diagrams/Time%20&%20Attendance/view-leave.png)
+27. ![Check In](./images/use-cases/hr-platform-80-use-case-diagrams/Time%20&%20Attendance/Attendance/27-check-in.png)
+28. ![Check Out](./images/use-cases/hr-platform-80-use-case-diagrams/Time%20&%20Attendance/Attendance/28-check-out.png)
+29. ![View Attendance Record](./images/use-cases/hr-platform-80-use-case-diagrams/Time%20&%20Attendance/Attendance/29-view-attendance-record.png)
+
+30. ![Create Timesheet](./images/use-cases/hr-platform-80-use-case-diagrams/Time%20&%20Attendance/Time%20Management/30-create-timesheet.png)
+31. ![Approve Timesheet](./images/use-cases/hr-platform-80-use-case-diagrams/Time%20&%20Attendance/Time%20Management/31-approve-timesheet.png)
+
+32. ![Create Work Schedule](./images/use-cases/hr-platform-80-use-case-diagrams/Time%20&%20Attendance/Scheduling/32-create-work-schedule.png)
+33. ![Assign Shift](./images/use-cases/hr-platform-80-use-case-diagrams/Time%20&%20Attendance/Scheduling/33-assign-shift.png)
+
+34. ![Request Leave](./images/use-cases/hr-platform-80-use-case-diagrams/Time%20&%20Attendance/Leave/34-request-leave.png)
+35. ![Approve Leave Request](./images/use-cases/hr-platform-80-use-case-diagrams/Time%20&%20Attendance/Leave/35-approve-leave-request.png)
+36. ![View Leave Balance](./images/use-cases/hr-platform-80-use-case-diagrams/Time%20&%20Attendance/Leave/36-view-leave-balance.png)
 
 ### Payroll & Benefits
-37. ![Approve Adjustment](./images/use-case-diagrams/Payroll%20&%20Benefits/approve-adjustment.png)
-38. ![Approve](./images/use-case-diagrams/Payroll%20&%20Benefits/approve.png)
-39. ![Calculate](./images/use-case-diagrams/Payroll%20&%20Benefits/caculate.png)
-40. ![Compensation Plan](./images/use-case-diagrams/Payroll%20&%20Benefits/compenstion-plan.png)
-41. ![Create Plan](./images/use-case-diagrams/Payroll%20&%20Benefits/create-plan.png)
-42. ![Define Structure](./images/use-case-diagrams/Payroll%20&%20Benefits/define-structure.png)
-43. ![Enrollment](./images/use-case-diagrams/Payroll%20&%20Benefits/errollment.png)
-44. ![Payslip](./images/use-case-diagrams/Payroll%20&%20Benefits/payslip.png)
+37. ![Calculate Payroll](./images/use-cases/hr-platform-80-use-case-diagrams/Payroll%20&%20Benefits/Payroll/37-calculate-payroll.png)
+38. ![Approve Payroll](./images/use-cases/hr-platform-80-use-case-diagrams/Payroll%20&%20Benefits/Payroll/38-approve-payroll.png)
+39. ![Generate Payslip](./images/use-cases/hr-platform-80-use-case-diagrams/Payroll%20&%20Benefits/Payroll/39-generate-payslip.png)
+
+40. ![Create Benefit Plan](./images/use-cases/hr-platform-80-use-case-diagrams/Payroll%20&%20Benefits/Benefits/40-create-benefit-plan.png)
+41. ![Enroll in Benefit](./images/use-cases/hr-platform-80-use-case-diagrams/Payroll%20&%20Benefits/Benefits/41-enroll-in-benefit.png)
+
+42. ![Define Salary Structure](./images/use-cases/hr-platform-80-use-case-diagrams/Payroll%20&%20Benefits/Compensation/42-define-salary-structure.png)
+43. ![Create Compensation Plan](./images/use-cases/hr-platform-80-use-case-diagrams/Payroll%20&%20Benefits/Compensation/43-create-compensation-plan.png)
+44. ![Approve Salary Adjustment](./images/use-cases/hr-platform-80-use-case-diagrams/Payroll%20&%20Benefits/Compensation/44-approve-salary-adjustment.png)
 
 ### Performance
-45. ![Complete Managee Review](./images/use-case-diagrams/Performance/compelete-managee-review.png)
-46. ![Complete Self Review](./images/use-case-diagrams/Performance/complete-self-review.png)
-47. ![Create Dev Plan](./images/use-case-diagrams/Performance/create-dev-plan.png)
-48. ![Create Goal](./images/use-case-diagrams/Performance/create-goal.png)
-49. ![Meeting](./images/use-case-diagrams/Performance/meeting.png)
-50. ![Review Goal](./images/use-case-diagrams/Performance/review-goal.png)
-51. ![Review](./images/use-case-diagrams/Performance/review.png)
-52. ![Send Recognition](./images/use-case-diagrams/Performance/send-recogition.png)
-53. ![Update Goal](./images/use-case-diagrams/Performance/update-goal.png)
-54. ![View Dashboard](./images/use-case-diagrams/Performance/view-dashboard.png)
+45. ![Create Review Cycle](./images/use-cases/hr-platform-80-use-case-diagrams/Performance/Reviews/45-create-review-cycle.png)
+46. ![Complete Self Review](./images/use-cases/hr-platform-80-use-case-diagrams/Performance/Reviews/46-complete-self-review.png)
+47. ![Complete Manager Review](./images/use-cases/hr-platform-80-use-case-diagrams/Performance/Reviews/47-complete-manager-review.png)
+
+48. ![Create Goal](./images/use-cases/hr-platform-80-use-case-diagrams/Performance/Goals/48-create-goal.png)
+49. ![Update Goal Progress](./images/use-cases/hr-platform-80-use-case-diagrams/Performance/Goals/49-update-goal-progress.png)
+50. ![Review Goal](./images/use-cases/hr-platform-80-use-case-diagrams/Performance/Goals/50-review-goal.png)
+
+51. ![Schedule One-on-One Meeting](./images/use-cases/hr-platform-80-use-case-diagrams/Performance/Coaching/51-schedule-one-on-one-meeting.png)
+52. ![Create Development Plan](./images/use-cases/hr-platform-80-use-case-diagrams/Performance/Coaching/52-create-development-plan.png)
+
+53. ![Send Employee Recognition](./images/use-cases/hr-platform-80-use-case-diagrams/Performance/Recognition/53-send-employee-recognition.png)
+
+54. ![View Performance Dashboard](./images/use-cases/hr-platform-80-use-case-diagrams/Performance/Insights/54-view-performance-dashboard.png)
 
 ### Platform
-55. ![Access Mobile](./images/use-case-diagrams/Platform/access-mobile.png)
-56. ![Config](./images/use-case-diagrams/Platform/config.png)
-57. ![Connect](./images/use-case-diagrams/Platform/connect.png)
-58. ![Login](./images/use-case-diagrams/Platform/login.png)
-59. ![Logout](./images/use-case-diagrams/Platform/logout.png)
-60. ![Manage Role](./images/use-case-diagrams/Platform/manage-role.png)
-61. ![Receive Noti](./images/use-case-diagrams/Platform/receive-noti.png)
-62. ![Send Noti](./images/use-case-diagrams/Platform/send-noti.png)
+55. ![Connect External System](./images/use-cases/hr-platform-80-use-case-diagrams/Platform/Integration/55-connect-external-system.png)
+56. ![Configure API Integration](./images/use-cases/hr-platform-80-use-case-diagrams/Platform/Integration/56-configure-api-integration.png)
+
+57. ![Log In](./images/use-cases/hr-platform-80-use-case-diagrams/Platform/Authentication/57-log-in.png)
+58. ![Log Out](./images/use-cases/hr-platform-80-use-case-diagrams/Platform/Authentication/58-log-out.png)
+59. ![Manage User Roles](./images/use-cases/hr-platform-80-use-case-diagrams/Platform/Authentication/59-manage-user-roles.png)
+
+60. ![Access Mobile Application](./images/use-cases/hr-platform-80-use-case-diagrams/Platform/Mobile/60-access-mobile-application.png)
+61. ![Receive Push Notification](./images/use-cases/hr-platform-80-use-case-diagrams/Platform/Mobile/61-receive-push-notification.png)
+
+62. ![Send Notification](./images/use-cases/hr-platform-80-use-case-diagrams/Platform/Notifications/62-send-notification.png)
 
 ### Compliance
-63. ![Approval](./images/use-case-diagrams/Compliance/approval.png)
-64. ![Government](./images/use-case-diagrams/Compliance/gorverment.png)
-65. ![Permission](./images/use-case-diagrams/Compliance/permission.png)
-66. ![Policy](./images/use-case-diagrams/Compliance/policy.png)
-67. ![Security](./images/use-case-diagrams/Compliance/security.png)
-68. ![Status](./images/use-case-diagrams/Compliance/status.png)
+63. ![Define Compliance Policy](./images/use-cases/hr-platform-80-use-case-diagrams/Compliance/Compliance%20Management/63-define-compliance-policy.png)
+64. ![Track Compliance Status](./images/use-cases/hr-platform-80-use-case-diagrams/Compliance/Compliance%20Management/64-track-compliance-status.png)
+
+65. ![Define Governance Rule](./images/use-cases/hr-platform-80-use-case-diagrams/Compliance/Governance/65-define-governance-rule.png)
+66. ![Manage Approval Workflow](./images/use-cases/hr-platform-80-use-case-diagrams/Compliance/Governance/66-manage-approval-workflow.png)
+
+67. ![Manage Access Permission](./images/use-cases/hr-platform-80-use-case-diagrams/Compliance/Security/67-manage-access-permission.png)
+68. ![Monitor Security Event](./images/use-cases/hr-platform-80-use-case-diagrams/Compliance/Security/68-monitor-security-event.png)
 
 ### Analytics
-69. ![Analyze](./images/use-case-diagrams/Analytics/analyze.png)
-70. ![Create Dashboard](./images/use-case-diagrams/Analytics/create-dashboard.png)
-71. ![Create Report](./images/use-case-diagrams/Analytics/create-report.png)
-72. ![Export](./images/use-case-diagrams/Analytics/export.png)
-73. ![View Dashboard](./images/use-case-diagrams/Analytics/view-dashboard.png)
-74. ![Workforce](./images/use-case-diagrams/Analytics/workforce.png)
+69. ![Create Report](./images/use-cases/hr-platform-80-use-case-diagrams/Analytics/Reporting/69-create-report.png)
+70. ![Export Report](./images/use-cases/hr-platform-80-use-case-diagrams/Analytics/Reporting/70-export-report.png)
+
+71. ![View Dashboard](./images/use-cases/hr-platform-80-use-case-diagrams/Analytics/Dashboards/71-view-dashboard.png)
+72. ![Create Dashboard](./images/use-cases/hr-platform-80-use-case-diagrams/Analytics/Dashboards/72-create-dashboard.png)
+
+73. ![Analyze Workforce Data](./images/use-cases/hr-platform-80-use-case-diagrams/Analytics/Data%20Analytics/73-analyze-workforce-data.png)
+74. ![Analyze Performance Data](./images/use-cases/hr-platform-80-use-case-diagrams/Analytics/Data%20Analytics/74-analyze-performance-data.png)
 
 ### Projects
-75. ![Allocate](./images/use-case-diagrams/Projects/allocate.png)
-76. ![Assign](./images/use-case-diagrams/Projects/assign.png)
-77. ![Create](./images/use-case-diagrams/Projects/create.png)
-78. ![Track Project](./images/use-case-diagrams/Projects/track-project.png)
-79. ![Track](./images/use-case-diagrams/Projects/track.png)
-80. ![View](./images/use-case-diagrams/Projects/view.png)
+75. ![Create Project](./images/use-cases/hr-platform-80-use-case-diagrams/Projects/Project%20Management/75-create-project.png)
+76. ![Assign Project Member](./images/use-cases/hr-platform-80-use-case-diagrams/Projects/Project%20Management/76-assign-project-member.png)
+77. ![Track Project Progress](./images/use-cases/hr-platform-80-use-case-diagrams/Projects/Project%20Management/77-track-project-progress.png)
+
+78. ![View Resource Availability](./images/use-cases/hr-platform-80-use-case-diagrams/Projects/Resource%20Management/78-view-resource-availability.png)
+79. ![Allocate Resource](./images/use-cases/hr-platform-80-use-case-diagrams/Projects/Resource%20Management/79-allocate-resource.png)
+
+80. ![Track Project Cost](./images/use-cases/hr-platform-80-use-case-diagrams/Projects/Financial%20Control/80-track-project-cost.png)

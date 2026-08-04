@@ -1,0 +1,37 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.45", ranksep="0.9", splines=polyline, fontname="DejaVu Sans", labelloc="t", labeljust="c"];
+node [fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569"];
+label=<<B>59. Manage User Roles</B><BR/><FONT POINT-SIZE="11">Platform / Authentication</FONT>>;
+a0 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0">
+    <TR><TD><FONT POINT-SIZE="18">○</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱│╲</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱ ╲</FONT></TD></TR>
+    <TR><TD><B>System Administrator</B></TD></TR>
+    </TABLE>>];
+subgraph cluster_system {
+label=<<B>Platform — Authentication</B>>;
+color="#64748b"; penwidth=1.5; style="rounded"; margin=22;
+main [shape=ellipse, style="filled", fillcolor="#dbeafe", color="#2563eb", penwidth=2.0, fontsize=13, label="Manage User Roles"];
+i0 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Create Role"];
+i1 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Update Role"];
+i2 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Assign Role"];
+i3 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Remove Role"];
+i4 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Set Permissions"];
+e0 [shape=ellipse, style="filled", fillcolor="#fff7ed", color="#f59e0b", label="Clone Role"];
+e1 [shape=ellipse, style="filled", fillcolor="#fff7ed", color="#f59e0b", label="Disable Role"];
+e2 [shape=ellipse, style="filled", fillcolor="#fff7ed", color="#f59e0b", label="Review Role Usage"];
+}
+{rank=same; a0;}
+a0 -> main [dir=none, color="#334155", penwidth=1.2];
+main -> i0 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+main -> i1 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+main -> i2 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+main -> i3 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+main -> i4 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+e0 -> main [style=dashed, arrowhead=open, color="#d97706", label="«extend»"];
+e1 -> main [style=dashed, arrowhead=open, color="#d97706", label="«extend»"];
+e2 -> main [style=dashed, arrowhead=open, color="#d97706", label="«extend»"];
+{rank=same; i0; i1; i2; i3; i4;}
+{rank=same; e0; e1; e2;}
+}

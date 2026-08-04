@@ -1,0 +1,49 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.45", ranksep="0.9", splines=polyline, fontname="DejaVu Sans", labelloc="t", labeljust="c"];
+node [fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569"];
+label=<<B>64. Track Compliance Status</B><BR/><FONT POINT-SIZE="11">Compliance / Compliance Management</FONT>>;
+a0 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0">
+    <TR><TD><FONT POINT-SIZE="18">○</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱│╲</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱ ╲</FONT></TD></TR>
+    <TR><TD><B>Compliance Officer</B></TD></TR>
+    </TABLE>>];
+a1 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0">
+    <TR><TD><FONT POINT-SIZE="18">○</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱│╲</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱ ╲</FONT></TD></TR>
+    <TR><TD><B>HR Administrator</B></TD></TR>
+    </TABLE>>];
+a2 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0">
+    <TR><TD><FONT POINT-SIZE="18">○</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱│╲</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱ ╲</FONT></TD></TR>
+    <TR><TD><B>Department Manager</B></TD></TR>
+    </TABLE>>];
+subgraph cluster_system {
+label=<<B>Compliance — Compliance Management</B>>;
+color="#64748b"; penwidth=1.5; style="rounded"; margin=22;
+main [shape=ellipse, style="filled", fillcolor="#dbeafe", color="#2563eb", penwidth=2.0, fontsize=13, label="Track Compliance Status"];
+i0 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Select Policy"];
+i1 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="View Compliance Progress"];
+i2 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Check Responsible Departments"];
+i3 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Record Compliance Result"];
+e0 [shape=ellipse, style="filled", fillcolor="#fff7ed", color="#f59e0b", label="Filter by Department"];
+e1 [shape=ellipse, style="filled", fillcolor="#fff7ed", color="#f59e0b", label="Export Report"];
+e2 [shape=ellipse, style="filled", fillcolor="#fff7ed", color="#f59e0b", label="Send Reminder"];
+}
+{rank=same; a0; a1; a2;}
+a0 -> main [dir=none, color="#334155", penwidth=1.2];
+a1 -> main [dir=none, color="#334155", penwidth=1.2];
+a2 -> main [dir=none, color="#334155", penwidth=1.2];
+main -> i0 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+main -> i1 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+main -> i2 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+main -> i3 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+e0 -> main [style=dashed, arrowhead=open, color="#d97706", label="«extend»"];
+e1 -> main [style=dashed, arrowhead=open, color="#d97706", label="«extend»"];
+e2 -> main [style=dashed, arrowhead=open, color="#d97706", label="«extend»"];
+{rank=same; i0; i1; i2; i3;}
+{rank=same; e0; e1; e2;}
+}

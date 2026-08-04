@@ -1,0 +1,42 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.45", ranksep="0.9", splines=polyline, fontname="DejaVu Sans", labelloc="t", labeljust="c"];
+node [fontname="DejaVu Sans", fontsize=11];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569"];
+label=<<B>57. Log In</B><BR/><FONT POINT-SIZE="11">Platform / Authentication</FONT>>;
+a0 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0">
+    <TR><TD><FONT POINT-SIZE="18">○</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱│╲</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱ ╲</FONT></TD></TR>
+    <TR><TD><B>User</B></TD></TR>
+    </TABLE>>];
+a1 [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="0">
+    <TR><TD><FONT POINT-SIZE="18">○</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱│╲</FONT></TD></TR>
+    <TR><TD><FONT POINT-SIZE="18">╱ ╲</FONT></TD></TR>
+    <TR><TD><B>Authentication Service</B></TD></TR>
+    </TABLE>>];
+subgraph cluster_system {
+label=<<B>Platform — Authentication</B>>;
+color="#64748b"; penwidth=1.5; style="rounded"; margin=22;
+main [shape=ellipse, style="filled", fillcolor="#dbeafe", color="#2563eb", penwidth=2.0, fontsize=13, label="Log In"];
+i0 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Enter Credentials"];
+i1 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Validate Credentials"];
+i2 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Authenticate User"];
+i3 [shape=ellipse, style="filled", fillcolor="#f8fafc", color="#94a3b8", label="Create Session"];
+e0 [shape=ellipse, style="filled", fillcolor="#fff7ed", color="#f59e0b", label="Perform Two-Factor Authentication"];
+e1 [shape=ellipse, style="filled", fillcolor="#fff7ed", color="#f59e0b", label="Reset Forgotten Password"];
+e2 [shape=ellipse, style="filled", fillcolor="#fff7ed", color="#f59e0b", label="Lock Account"];
+}
+{rank=same; a0; a1;}
+a0 -> main [dir=none, color="#334155", penwidth=1.2];
+a1 -> main [dir=none, color="#334155", penwidth=1.2];
+main -> i0 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+main -> i1 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+main -> i2 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+main -> i3 [style=dashed, arrowhead=open, color="#2563eb", label="«include»"];
+e0 -> main [style=dashed, arrowhead=open, color="#d97706", label="«extend»"];
+e1 -> main [style=dashed, arrowhead=open, color="#d97706", label="«extend»"];
+e2 -> main [style=dashed, arrowhead=open, color="#d97706", label="«extend»"];
+{rank=same; i0; i1; i2; i3;}
+{rank=same; e0; e1; e2;}
+}

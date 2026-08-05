@@ -140,6 +140,190 @@ flowchart LR
     class Reviews,Goals,Coaching,Recognition,Insights feature;
 ```
 
+## Information Architecture
+
+```mermaid
+flowchart LR
+
+    HR["HR Platform"]
+
+    %% =========================
+    %% LEVEL 1
+    %% =========================
+    HR --> DASHBOARD["Dashboard"]
+    HR --> PEOPLE["People"]
+    HR --> RECRUITMENT["Recruitment"]
+    HR --> TIME["Time"]
+    HR --> PROJECTS["Projects"]
+    HR --> TRACKING["Tracking"]
+    HR --> PERFORMANCE["Performance"]
+    HR --> PAYROLL["Payroll"]
+    HR --> REPORTS["Reports"]
+    HR --> ADMIN["Administration"]
+    HR --> ACCOUNT["My Account"]
+
+    %% =========================
+    %% DASHBOARD
+    %% =========================
+    DASHBOARD --> MY_DASHBOARD["My Dashboard"]
+    DASHBOARD --> TEAM_DASHBOARD["Team Dashboard"]
+    DASHBOARD --> EXECUTIVE_DASHBOARD["Executive Dashboard"]
+    DASHBOARD --> DASH_NOTIFICATIONS["Notifications"]
+
+    %% =========================
+    %% PEOPLE
+    %% =========================
+    PEOPLE --> EMPLOYEES["Employees"]
+    PEOPLE --> ORGANIZATION["Organization"]
+    PEOPLE --> EXPERIENCE["Employee Experience"]
+
+    EMPLOYEES --> DIRECTORY["Directory"]
+    EMPLOYEES --> EMPLOYEE_PROFILE["Employee Profile"]
+    EMPLOYEES --> EMPLOYMENT["Employment"]
+    EMPLOYEES --> EMP_DOCUMENTS["Documents"]
+    EMPLOYEES --> EMP_COMPENSATION["Compensation"]
+    EMPLOYEES --> EMP_PERFORMANCE["Performance"]
+    EMPLOYEES --> EMP_ATTENDANCE["Attendance"]
+    EMPLOYEES --> EMP_ACTIVITY["Activity"]
+
+    ORGANIZATION --> DEPARTMENTS["Departments"]
+    ORGANIZATION --> TEAMS["Teams"]
+    ORGANIZATION --> POSITIONS["Positions"]
+    ORGANIZATION --> LOCATIONS["Locations"]
+
+    EXPERIENCE --> ANNOUNCEMENTS["Announcements"]
+    EXPERIENCE --> RECOGNITION["Recognition"]
+    EXPERIENCE --> SURVEYS["Surveys"]
+
+    %% =========================
+    %% RECRUITMENT
+    %% =========================
+    RECRUITMENT --> JOBS["Jobs"]
+    RECRUITMENT --> CANDIDATES["Candidates"]
+    RECRUITMENT --> INTERVIEWS["Interviews"]
+    RECRUITMENT --> OFFERS["Offers"]
+    RECRUITMENT --> ONBOARDING["Onboarding"]
+
+    %% =========================
+    %% TIME
+    %% =========================
+    TIME --> ATTENDANCE["Attendance"]
+    TIME --> TIMESHEETS["Timesheets"]
+    TIME --> LEAVE["Leave"]
+    TIME --> SCHEDULING["Scheduling"]
+    TIME --> OVERTIME["Overtime"]
+
+    %% =========================
+    %% PROJECTS
+    %% =========================
+    PROJECTS --> PROJECT_LIST["Projects"]
+    PROJECTS --> TASKS["Tasks"]
+    PROJECTS --> RESOURCES["Resources"]
+    PROJECTS --> BUDGETS["Budgets"]
+    PROJECTS --> BILLABLE_HOURS["Billable Hours"]
+
+    %% =========================
+    %% TRACKING
+    %% =========================
+    TRACKING --> LIVE_ACTIVITY["Live Activity"]
+    TRACKING --> SCREENSHOTS["Screenshots"]
+    TRACKING --> APP_USAGE["App Usage"]
+    TRACKING --> GPS_TRACKING["GPS Tracking"]
+    TRACKING --> FIELD_OPERATIONS["Field Operations"]
+    TRACKING --> PRODUCTIVITY_REPORTS["Productivity Reports"]
+
+    %% =========================
+    %% PERFORMANCE
+    %% =========================
+    PERFORMANCE --> REVIEWS["Reviews"]
+    PERFORMANCE --> GOALS["Goals"]
+    PERFORMANCE --> ONE_ON_ONE["1-on-1 Meetings"]
+    PERFORMANCE --> FEEDBACK["Feedback"]
+    PERFORMANCE --> TALENT_MATRIX["Talent Matrix"]
+
+    %% =========================
+    %% PAYROLL
+    %% =========================
+    PAYROLL --> PAYROLL_MAIN["Payroll"]
+    PAYROLL --> PAYSLIPS["Payslips"]
+    PAYROLL --> BENEFITS["Benefits"]
+    PAYROLL --> PAY_COMPENSATION["Compensation"]
+    PAYROLL --> BONUSES["Bonuses"]
+
+    %% =========================
+    %% REPORTS
+    %% =========================
+    REPORTS --> WORKFORCE_REPORTS["Workforce"]
+    REPORTS --> ATTENDANCE_REPORTS["Attendance"]
+    REPORTS --> PERFORMANCE_REPORTS["Performance"]
+    REPORTS --> PAYROLL_REPORTS["Payroll"]
+    REPORTS --> PROJECT_REPORTS["Projects"]
+    REPORTS --> CUSTOM_REPORTS["Custom Reports"]
+
+    %% =========================
+    %% ADMINISTRATION
+    %% =========================
+    ADMIN --> COMPANY["Company"]
+    ADMIN --> ROLES["Roles & Permissions"]
+    ADMIN --> WORKFLOWS["Workflows"]
+    ADMIN --> COMPLIANCE["Compliance"]
+    ADMIN --> INTEGRATIONS["Integrations"]
+    ADMIN --> ADMIN_NOTIFICATIONS["Notifications"]
+    ADMIN --> API["API"]
+    ADMIN --> AUDIT_LOGS["Audit Logs"]
+
+    %% =========================
+    %% MY ACCOUNT
+    %% =========================
+    ACCOUNT --> PROFILE["Profile"]
+    ACCOUNT --> PREFERENCES["Preferences"]
+    ACCOUNT --> SECURITY["Security"]
+    ACCOUNT --> CONNECTED_APPS["Connected Apps"]
+
+    %% =========================
+    %% STYLES
+    %% =========================
+    classDef root fill:#1E3A8A,color:#FFFFFF,stroke:#172554,stroke-width:3px,font-weight:bold;
+
+    classDef main fill:#DBEAFE,color:#1E3A8A,stroke:#2563EB,stroke-width:2px,font-weight:bold;
+
+    classDef group fill:#FEF3C7,color:#78350F,stroke:#D97706,stroke-width:1.5px,font-weight:bold;
+
+    classDef item fill:#FFFFFF,color:#1F2937,stroke:#94A3B8,stroke-width:1px;
+
+    class HR root;
+
+    class DASHBOARD,PEOPLE,RECRUITMENT,TIME,PROJECTS,TRACKING,PERFORMANCE,PAYROLL,REPORTS,ADMIN,ACCOUNT main;
+
+    class EMPLOYEES,ORGANIZATION,EXPERIENCE group;
+
+    class MY_DASHBOARD,TEAM_DASHBOARD,EXECUTIVE_DASHBOARD,DASH_NOTIFICATIONS item;
+
+    class DIRECTORY,EMPLOYEE_PROFILE,EMPLOYMENT,EMP_DOCUMENTS,EMP_COMPENSATION,EMP_PERFORMANCE,EMP_ATTENDANCE,EMP_ACTIVITY item;
+
+    class DEPARTMENTS,TEAMS,POSITIONS,LOCATIONS item;
+
+    class ANNOUNCEMENTS,RECOGNITION,SURVEYS item;
+
+    class JOBS,CANDIDATES,INTERVIEWS,OFFERS,ONBOARDING item;
+
+    class ATTENDANCE,TIMESHEETS,LEAVE,SCHEDULING,OVERTIME item;
+
+    class PROJECT_LIST,TASKS,RESOURCES,BUDGETS,BILLABLE_HOURS item;
+
+    class LIVE_ACTIVITY,SCREENSHOTS,APP_USAGE,GPS_TRACKING,FIELD_OPERATIONS,PRODUCTIVITY_REPORTS item;
+
+    class REVIEWS,GOALS,ONE_ON_ONE,FEEDBACK,TALENT_MATRIX item;
+
+    class PAYROLL_MAIN,PAYSLIPS,BENEFITS,PAY_COMPENSATION,BONUSES item;
+
+    class WORKFORCE_REPORTS,ATTENDANCE_REPORTS,PERFORMANCE_REPORTS,PAYROLL_REPORTS,PROJECT_REPORTS,CUSTOM_REPORTS item;
+
+    class COMPANY,ROLES,WORKFLOWS,COMPLIANCE,INTEGRATIONS,ADMIN_NOTIFICATIONS,API,AUDIT_LOGS item;
+
+    class PROFILE,PREFERENCES,SECURITY,CONNECTED_APPS item;
+```
+
 ## Actor Relationships
 
 ![Usecase-highlevel](./images/Usecase-highlevel.png)

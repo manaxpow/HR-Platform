@@ -326,7 +326,7 @@ flowchart LR
 
 ## Usecase Highlevel
 
-![Usecase-highlevel](./images/Usecase-highlevel-v2.png)
+![Usecase-highlevel-v2](./images/Usecase-highlevel-v2.png)
 
 ## Swimlane Diagrams
 

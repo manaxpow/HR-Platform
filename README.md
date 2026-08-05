@@ -267,28 +267,28 @@ flowchart LR
 
     class HR root;
     class Dashboard,People,Recruitment,Time,Tracking,Projects,Performance,Payroll,Reports,Account level1;
-    
+
     class DashboardOverview,TeamDashboard,ExecutiveDashboard level2;
-    
+
     class EmployeeDirectory,OrganizationChart,Departments,Positions,EmployeeDocuments,CompanyPolicies level2;
     class EmployeeProfile level3;
-    
+
     class JobList,CandidateList,InterviewSchedule,OnboardingTasks level2;
     class JobDetails,CandidateProfile level3;
-    
+
     class AttendanceDashboard,AttendanceLog,LeaveRequests,LeaveBalance,ShiftSchedule,Clock level2;
-    
+
     class TimeTracking,Timesheets,ActivityMonitoring,Screenshots,ProductivityReport,GPSTracking level2;
-    
+
     class ProjectList,TaskBoard,MyTasks,TimesheetApproval,ProjectReports level2;
     class ProjectDetails level3;
-    
+
     class Goals,PerformanceReviews,GiveFeedback,OneOnOne,PerformanceInsights level2;
-    
+
     class PayrollRun,Payslips,Benefits,PayrollReports level2;
-    
+
     class ReportsCenter,AnalyticsDashboard level2;
-    
+
     class MyProfile,SecuritySettings level2;
 ```
 
@@ -300,7 +300,7 @@ flowchart LR
 
 ### Core HR
 
-![Core HR](./images/use-cases/core-hr-v2.png)
+![Core HR](./images/use-cases/core-hr-v3.png)
 
 ### Workforce Tracking
 

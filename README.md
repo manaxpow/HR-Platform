@@ -328,6 +328,44 @@ flowchart LR
 
 ![Usecase-highlevel-v2](./images/Usecase-highlevel-v2.png)
 
+## Use Case Diagrams
+
+### Core HR
+
+![Core HR](./images/use-cases/core-hr-v2.png)
+
+### Workforce Tracking
+
+![Workforce Tracking](./images/use-cases/workforce-v2.png)
+
+### Recruitment
+
+![Recruitment](./images/use-cases/recruitment-v2.png)
+
+### Time & Attendance
+
+![Time & Attendance](./images/use-cases/time-attendance-v2.png)
+
+### Payroll & Benefits
+
+![Payroll & Benefits](./images/use-cases/payroll-v2.png)
+
+### Performance
+
+![Performance](./images/use-cases/performance-v2.png)
+
+### Compliance
+
+![Compliance](./images/use-cases/compliance-v2.png)
+
+### Projects
+
+![Projects](./images/use-cases/project-v2.png)
+
+### Reports & Analytics
+
+![Reports & Analytics](./images/use-cases/reports-v2.png)
+
 ## Swimlane Diagrams
 
 ### Core HR
@@ -369,41 +407,3 @@ flowchart LR
 ### Projects
 
 ![Project Management](./images/swim-lane/project-management.png)
-
-## Use Case Diagrams
-
-### Core HR
-
-![Core HR](./images/use-cases/core-hr-v2.png)
-
-### Workforce Tracking
-
-![Workforce Tracking](./images/use-cases/workforce-v2.png)
-
-### Recruitment
-
-![Recruitment](./images/use-cases/recruitment-v2.png)
-
-### Time & Attendance
-
-![Time & Attendance](./images/use-cases/time-attendance-v2.png)
-
-### Payroll & Benefits
-
-![Payroll & Benefits](./images/use-cases/payroll-v2.png)
-
-### Performance
-
-![Performance](./images/use-cases/performance-v2.png)
-
-### Compliance
-
-![Compliance](./images/use-cases/compliance-v2.png)
-
-### Projects
-
-![Projects](./images/use-cases/project-v2.png)
-
-### Reports & Analytics
-
-![Reports & Analytics](./images/use-cases/reports-v2.png)

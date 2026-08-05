@@ -1,31 +1,26 @@
 # Site Maps
 
 ```mermaid
-flowchart TB
+flowchart LR
 
     HR["HR Platform"]
 
     %% =========================
     %% Dashboard
     %% =========================
-    Dashboard["Dashboard"]
-    HR --> Dashboard
-
+    HR --> Dashboard["Dashboard"]
     Dashboard --> DashboardOverview["Dashboard Overview"]
-    Dashboard --> MyDashboard["My Dashboard"]
     Dashboard --> TeamDashboard["Team Dashboard"]
     Dashboard --> ExecutiveDashboard["Executive Dashboard"]
-    Dashboard --> RecentActivities["Recent Activities"]
 
     %% =========================
     %% People
     %% =========================
-    People["People"]
-    HR --> People
+    HR --> People["People"]
 
     People --> EmployeeDirectory["Employee Directory"]
-    People --> EmployeeProfile["Employee Profile"]
-    People --> EmployeeDetails["Employee Details"]
+    EmployeeDirectory --> EmployeeProfile["Employee Profile"]
+
     People --> OrganizationChart["Organization Chart"]
     People --> Departments["Departments"]
     People --> Positions["Positions"]
@@ -35,34 +30,33 @@ flowchart TB
     %% =========================
     %% Recruitment
     %% =========================
-    Recruitment["Recruitment"]
-    HR --> Recruitment
+    HR --> Recruitment["Recruitment"]
 
     Recruitment --> JobList["Job List"]
-    Recruitment --> JobDetails["Job Details"]
+    JobList --> JobDetails["Job Details"]
+
     Recruitment --> CandidateList["Candidate List"]
-    Recruitment --> CandidateProfile["Candidate Profile"]
+    CandidateList --> CandidateProfile["Candidate Profile"]
+
     Recruitment --> InterviewSchedule["Interview Schedule"]
     Recruitment --> OnboardingTasks["Onboarding Tasks"]
 
     %% =========================
     %% Time & Attendance
     %% =========================
-    Time["Time & Attendance"]
-    HR --> Time
+    HR --> Time["Time & Attendance"]
 
     Time --> AttendanceDashboard["Attendance Dashboard"]
-    Time --> Clock["Clock In / Clock Out"]
     Time --> AttendanceLog["Attendance Log"]
     Time --> LeaveRequests["Leave Requests"]
     Time --> LeaveBalance["Leave Balance"]
     Time --> ShiftSchedule["Shift Schedule"]
+    Time --> Clock["Clock In /Clock Out"]
 
     %% =========================
     %% Tracking
     %% =========================
-    Tracking["Tracking"]
-    HR --> Tracking
+    HR --> Tracking["Tracking"]
 
     Tracking --> TimeTracking["Time Tracking"]
     Tracking --> Timesheets["Timesheets"]
@@ -74,12 +68,12 @@ flowchart TB
     %% =========================
     %% Projects
     %% =========================
-    Projects["Projects"]
-    HR --> Projects
+    HR --> Projects["Projects"]
 
     Projects --> ProjectList["Project List"]
-    Projects --> ProjectDetails["Project Details"]
-    Projects --> TaskBoard["Task Board (Kanban)"]
+    ProjectList --> ProjectDetails["Project Details"]
+
+    Projects --> TaskBoard["Task Board"]
     Projects --> MyTasks["My Tasks"]
     Projects --> TimesheetApproval["Timesheet Approval"]
     Projects --> ProjectReports["Project Reports"]
@@ -87,8 +81,7 @@ flowchart TB
     %% =========================
     %% Performance
     %% =========================
-    Performance["Performance"]
-    HR --> Performance
+    HR --> Performance["Performance"]
 
     Performance --> Goals["Goals"]
     Performance --> PerformanceReviews["Performance Reviews"]
@@ -99,8 +92,7 @@ flowchart TB
     %% =========================
     %% Payroll
     %% =========================
-    Payroll["Payroll"]
-    HR --> Payroll
+    HR --> Payroll["Payroll"]
 
     Payroll --> PayrollRun["Payroll Run"]
     Payroll --> Payslips["Payslips"]
@@ -110,8 +102,7 @@ flowchart TB
     %% =========================
     %% Reports
     %% =========================
-    Reports["Reports & Analytics"]
-    HR --> Reports
+    HR --> Reports["Reports & Analytics"]
 
     Reports --> ReportsCenter["Reports Center"]
     Reports --> AnalyticsDashboard["Analytics Dashboard"]
@@ -119,8 +110,7 @@ flowchart TB
     %% =========================
     %% Account
     %% =========================
-    Account["Account & Settings"]
-    HR --> Account
+    HR --> Account["Account & Settings"]
 
     Account --> MyProfile["My Profile"]
     Account --> SecuritySettings["Security Settings"]
@@ -128,34 +118,45 @@ flowchart TB
 ```
 
 ## Dashboard
+
 ![Dashboard](../../images/site-maps/dashboard.png)
 
 ## People
+
 ![People](../../images/site-maps/people.png)
 
 ## Recruitment
+
 ![Recruitment](../../images/site-maps/recruiment.png)
 
 ## Time
+
 ![Time](../../images/site-maps/time.png)
 
 ## Projects
+
 ![Projects](../../images/site-maps/project.png)
 
 ## Tracking
+
 ![Tracking](../../images/site-maps/tracking.png)
 
 ## Performance
+
 ![Performance](../../images/site-maps/performance.png)
 
 ## Payroll
+
 ![Payroll](../../images/site-maps/payroll.png)
 
 ## Reports
+
 ![Reports](../../images/site-maps/reports.png)
 
 ## Administration
+
 ![Administration](../../images/site-maps/adminstrator.png)
 
 ## My Account
+
 ![My Account](../../images/site-maps/my-account.png)

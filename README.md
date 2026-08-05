@@ -374,36 +374,36 @@ flowchart LR
 
 ### Core HR
 
-![Core HR](./images/use-cases/core-hr.png)
+![Core HR](./images/use-cases/core-hr.png?v=2)
 
 ### Workforce Tracking
 
-![Workforce Tracking](./images/use-cases/workforce.png)
+![Workforce Tracking](./images/use-cases/workforce.png?v=2)
 
 ### Recruitment
 
-![Recruitment](./images/use-cases/recruitment.png)
+![Recruitment](./images/use-cases/recruitment.png?v=2)
 
 ### Time & Attendance
 
-![Time & Attendance](./images/use-cases/time-attendance.png)
+![Time & Attendance](./images/use-cases/time-attendance.png?v=2)
 
 ### Payroll & Benefits
 
-![Payroll & Benefits](./images/use-cases/benefit.png)
+![Payroll & Benefits](./images/use-cases/benefit.png?v=2)
 
 ### Performance
 
-![Performance](./images/use-cases/performance.png)
+![Performance](./images/use-cases/performance.png?v=2)
 
 ### Compliance
 
-![Compliance](./images/use-cases/compliance.png)
+![Compliance](./images/use-cases/compliance.png?v=2)
 
 ### Projects
 
-![Projects](./images/use-cases/project.png)
+![Projects](./images/use-cases/project.png?v=2)
 
 ### Reports & Analytics
 
-![Reports & Analytics](./images/use-cases/reports.png)
+![Reports & Analytics](./images/use-cases/reports.png?v=2)

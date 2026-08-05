@@ -148,180 +148,148 @@ flowchart LR
     HR["HR Platform"]
 
     %% =========================
-    %% LEVEL 1
+    %% Dashboard
     %% =========================
-    HR --> DASHBOARD["Dashboard"]
-    HR --> PEOPLE["People"]
-    HR --> RECRUITMENT["Recruitment"]
-    HR --> TIME["Time"]
-    HR --> PROJECTS["Projects"]
-    HR --> TRACKING["Tracking"]
-    HR --> PERFORMANCE["Performance"]
-    HR --> PAYROLL["Payroll"]
-    HR --> REPORTS["Reports"]
-    HR --> ADMIN["Administration"]
-    HR --> ACCOUNT["My Account"]
+    HR --> Dashboard["Dashboard"]
+    Dashboard --> DashboardOverview["Dashboard Overview"]
+    Dashboard --> TeamDashboard["Team Dashboard"]
+    Dashboard --> ExecutiveDashboard["Executive Dashboard"]
 
     %% =========================
-    %% DASHBOARD
+    %% People
     %% =========================
-    DASHBOARD --> MY_DASHBOARD["My Dashboard"]
-    DASHBOARD --> TEAM_DASHBOARD["Team Dashboard"]
-    DASHBOARD --> EXECUTIVE_DASHBOARD["Executive Dashboard"]
-    DASHBOARD --> DASH_NOTIFICATIONS["Notifications"]
+    HR --> People["People"]
+
+    People --> EmployeeDirectory["Employee Directory"]
+    EmployeeDirectory --> EmployeeProfile["Employee Profile"]
+
+    People --> OrganizationChart["Organization Chart"]
+    People --> Departments["Departments"]
+    People --> Positions["Positions"]
+    People --> EmployeeDocuments["Employee Documents"]
+    People --> CompanyPolicies["Company Policies"]
 
     %% =========================
-    %% PEOPLE
+    %% Recruitment
     %% =========================
-    PEOPLE --> EMPLOYEES["Employees"]
-    PEOPLE --> ORGANIZATION["Organization"]
-    PEOPLE --> EXPERIENCE["Employee Experience"]
+    HR --> Recruitment["Recruitment"]
 
-    EMPLOYEES --> DIRECTORY["Directory"]
-    EMPLOYEES --> EMPLOYEE_PROFILE["Employee Profile"]
-    EMPLOYEES --> EMPLOYMENT["Employment"]
-    EMPLOYEES --> EMP_DOCUMENTS["Documents"]
-    EMPLOYEES --> EMP_COMPENSATION["Compensation"]
-    EMPLOYEES --> EMP_PERFORMANCE["Performance"]
-    EMPLOYEES --> EMP_ATTENDANCE["Attendance"]
-    EMPLOYEES --> EMP_ACTIVITY["Activity"]
+    Recruitment --> JobList["Job List"]
+    JobList --> JobDetails["Job Details"]
 
-    ORGANIZATION --> DEPARTMENTS["Departments"]
-    ORGANIZATION --> TEAMS["Teams"]
-    ORGANIZATION --> POSITIONS["Positions"]
-    ORGANIZATION --> LOCATIONS["Locations"]
+    Recruitment --> CandidateList["Candidate List"]
+    CandidateList --> CandidateProfile["Candidate Profile"]
 
-    EXPERIENCE --> ANNOUNCEMENTS["Announcements"]
-    EXPERIENCE --> RECOGNITION["Recognition"]
-    EXPERIENCE --> SURVEYS["Surveys"]
+    Recruitment --> InterviewSchedule["Interview Schedule"]
+    Recruitment --> OnboardingTasks["Onboarding Tasks"]
 
     %% =========================
-    %% RECRUITMENT
+    %% Time & Attendance
     %% =========================
-    RECRUITMENT --> JOBS["Jobs"]
-    RECRUITMENT --> CANDIDATES["Candidates"]
-    RECRUITMENT --> INTERVIEWS["Interviews"]
-    RECRUITMENT --> OFFERS["Offers"]
-    RECRUITMENT --> ONBOARDING["Onboarding"]
+    HR --> Time["Time & Attendance"]
+
+    Time --> AttendanceDashboard["Attendance Dashboard"]
+    Time --> AttendanceLog["Attendance Log"]
+    Time --> LeaveRequests["Leave Requests"]
+    Time --> LeaveBalance["Leave Balance"]
+    Time --> ShiftSchedule["Shift Schedule"]
+    Time --> Clock["Clock In /Clock Out"]
 
     %% =========================
-    %% TIME
+    %% Tracking
     %% =========================
-    TIME --> ATTENDANCE["Attendance"]
-    TIME --> TIMESHEETS["Timesheets"]
-    TIME --> LEAVE["Leave"]
-    TIME --> SCHEDULING["Scheduling"]
-    TIME --> OVERTIME["Overtime"]
+    HR --> Tracking["Tracking"]
+
+    Tracking --> TimeTracking["Time Tracking"]
+    Tracking --> Timesheets["Timesheets"]
+    Tracking --> ActivityMonitoring["Activity Monitoring"]
+    Tracking --> Screenshots["Screenshots"]
+    Tracking --> ProductivityReport["Productivity Report"]
+    Tracking --> GPSTracking["GPS Tracking"]
 
     %% =========================
-    %% PROJECTS
+    %% Projects
     %% =========================
-    PROJECTS --> PROJECT_LIST["Projects"]
-    PROJECTS --> TASKS["Tasks"]
-    PROJECTS --> RESOURCES["Resources"]
-    PROJECTS --> BUDGETS["Budgets"]
-    PROJECTS --> BILLABLE_HOURS["Billable Hours"]
+    HR --> Projects["Projects"]
+
+    Projects --> ProjectList["Project List"]
+    ProjectList --> ProjectDetails["Project Details"]
+
+    Projects --> TaskBoard["Task Board"]
+    Projects --> MyTasks["My Tasks"]
+    Projects --> TimesheetApproval["Timesheet Approval"]
+    Projects --> ProjectReports["Project Reports"]
 
     %% =========================
-    %% TRACKING
+    %% Performance
     %% =========================
-    TRACKING --> LIVE_ACTIVITY["Live Activity"]
-    TRACKING --> SCREENSHOTS["Screenshots"]
-    TRACKING --> APP_USAGE["App Usage"]
-    TRACKING --> GPS_TRACKING["GPS Tracking"]
-    TRACKING --> FIELD_OPERATIONS["Field Operations"]
-    TRACKING --> PRODUCTIVITY_REPORTS["Productivity Reports"]
+    HR --> Performance["Performance"]
+
+    Performance --> Goals["Goals"]
+    Performance --> PerformanceReviews["Performance Reviews"]
+    Performance --> GiveFeedback["Give Feedback"]
+    Performance --> OneOnOne["1-on-1 Meetings"]
+    Performance --> PerformanceInsights["Performance Insights"]
 
     %% =========================
-    %% PERFORMANCE
+    %% Payroll
     %% =========================
-    PERFORMANCE --> REVIEWS["Reviews"]
-    PERFORMANCE --> GOALS["Goals"]
-    PERFORMANCE --> ONE_ON_ONE["1-on-1 Meetings"]
-    PERFORMANCE --> FEEDBACK["Feedback"]
-    PERFORMANCE --> TALENT_MATRIX["Talent Matrix"]
+    HR --> Payroll["Payroll"]
+
+    Payroll --> PayrollRun["Payroll Run"]
+    Payroll --> Payslips["Payslips"]
+    Payroll --> Benefits["Benefits"]
+    Payroll --> PayrollReports["Payroll Reports"]
 
     %% =========================
-    %% PAYROLL
+    %% Reports
     %% =========================
-    PAYROLL --> PAYROLL_MAIN["Payroll"]
-    PAYROLL --> PAYSLIPS["Payslips"]
-    PAYROLL --> BENEFITS["Benefits"]
-    PAYROLL --> PAY_COMPENSATION["Compensation"]
-    PAYROLL --> BONUSES["Bonuses"]
+    HR --> Reports["Reports & Analytics"]
+
+    Reports --> ReportsCenter["Reports Center"]
+    Reports --> AnalyticsDashboard["Analytics Dashboard"]
 
     %% =========================
-    %% REPORTS
+    %% Account
     %% =========================
-    REPORTS --> WORKFORCE_REPORTS["Workforce"]
-    REPORTS --> ATTENDANCE_REPORTS["Attendance"]
-    REPORTS --> PERFORMANCE_REPORTS["Performance"]
-    REPORTS --> PAYROLL_REPORTS["Payroll"]
-    REPORTS --> PROJECT_REPORTS["Projects"]
-    REPORTS --> CUSTOM_REPORTS["Custom Reports"]
+    HR --> Account["Account & Settings"]
 
-    %% =========================
-    %% ADMINISTRATION
-    %% =========================
-    ADMIN --> COMPANY["Company"]
-    ADMIN --> ROLES["Roles & Permissions"]
-    ADMIN --> WORKFLOWS["Workflows"]
-    ADMIN --> COMPLIANCE["Compliance"]
-    ADMIN --> INTEGRATIONS["Integrations"]
-    ADMIN --> ADMIN_NOTIFICATIONS["Notifications"]
-    ADMIN --> API["API"]
-    ADMIN --> AUDIT_LOGS["Audit Logs"]
-
-    %% =========================
-    %% MY ACCOUNT
-    %% =========================
-    ACCOUNT --> PROFILE["Profile"]
-    ACCOUNT --> PREFERENCES["Preferences"]
-    ACCOUNT --> SECURITY["Security"]
-    ACCOUNT --> CONNECTED_APPS["Connected Apps"]
+    Account --> MyProfile["My Profile"]
+    Account --> SecuritySettings["Security Settings"]
 
     %% =========================
     %% STYLES
     %% =========================
     classDef root fill:#1E3A8A,color:#FFFFFF,stroke:#172554,stroke-width:3px,font-weight:bold;
-
-    classDef main fill:#DBEAFE,color:#1E3A8A,stroke:#2563EB,stroke-width:2px,font-weight:bold;
-
-    classDef group fill:#FEF3C7,color:#78350F,stroke:#D97706,stroke-width:1.5px,font-weight:bold;
-
-    classDef item fill:#FFFFFF,color:#1F2937,stroke:#94A3B8,stroke-width:1px;
+    classDef level1 fill:#DBEAFE,color:#1E3A8A,stroke:#2563EB,stroke-width:2px,font-weight:bold;
+    classDef level2 fill:#FEF3C7,color:#78350F,stroke:#D97706,stroke-width:1.5px,font-weight:bold;
+    classDef level3 fill:#FFFFFF,color:#1F2937,stroke:#94A3B8,stroke-width:1px;
 
     class HR root;
-
-    class DASHBOARD,PEOPLE,RECRUITMENT,TIME,PROJECTS,TRACKING,PERFORMANCE,PAYROLL,REPORTS,ADMIN,ACCOUNT main;
-
-    class EMPLOYEES,ORGANIZATION,EXPERIENCE group;
-
-    class MY_DASHBOARD,TEAM_DASHBOARD,EXECUTIVE_DASHBOARD,DASH_NOTIFICATIONS item;
-
-    class DIRECTORY,EMPLOYEE_PROFILE,EMPLOYMENT,EMP_DOCUMENTS,EMP_COMPENSATION,EMP_PERFORMANCE,EMP_ATTENDANCE,EMP_ACTIVITY item;
-
-    class DEPARTMENTS,TEAMS,POSITIONS,LOCATIONS item;
-
-    class ANNOUNCEMENTS,RECOGNITION,SURVEYS item;
-
-    class JOBS,CANDIDATES,INTERVIEWS,OFFERS,ONBOARDING item;
-
-    class ATTENDANCE,TIMESHEETS,LEAVE,SCHEDULING,OVERTIME item;
-
-    class PROJECT_LIST,TASKS,RESOURCES,BUDGETS,BILLABLE_HOURS item;
-
-    class LIVE_ACTIVITY,SCREENSHOTS,APP_USAGE,GPS_TRACKING,FIELD_OPERATIONS,PRODUCTIVITY_REPORTS item;
-
-    class REVIEWS,GOALS,ONE_ON_ONE,FEEDBACK,TALENT_MATRIX item;
-
-    class PAYROLL_MAIN,PAYSLIPS,BENEFITS,PAY_COMPENSATION,BONUSES item;
-
-    class WORKFORCE_REPORTS,ATTENDANCE_REPORTS,PERFORMANCE_REPORTS,PAYROLL_REPORTS,PROJECT_REPORTS,CUSTOM_REPORTS item;
-
-    class COMPANY,ROLES,WORKFLOWS,COMPLIANCE,INTEGRATIONS,ADMIN_NOTIFICATIONS,API,AUDIT_LOGS item;
-
-    class PROFILE,PREFERENCES,SECURITY,CONNECTED_APPS item;
+    class Dashboard,People,Recruitment,Time,Tracking,Projects,Performance,Payroll,Reports,Account level1;
+    
+    class DashboardOverview,TeamDashboard,ExecutiveDashboard level2;
+    
+    class EmployeeDirectory,OrganizationChart,Departments,Positions,EmployeeDocuments,CompanyPolicies level2;
+    class EmployeeProfile level3;
+    
+    class JobList,CandidateList,InterviewSchedule,OnboardingTasks level2;
+    class JobDetails,CandidateProfile level3;
+    
+    class AttendanceDashboard,AttendanceLog,LeaveRequests,LeaveBalance,ShiftSchedule,Clock level2;
+    
+    class TimeTracking,Timesheets,ActivityMonitoring,Screenshots,ProductivityReport,GPSTracking level2;
+    
+    class ProjectList,TaskBoard,MyTasks,TimesheetApproval,ProjectReports level2;
+    class ProjectDetails level3;
+    
+    class Goals,PerformanceReviews,GiveFeedback,OneOnOne,PerformanceInsights level2;
+    
+    class PayrollRun,Payslips,Benefits,PayrollReports level2;
+    
+    class ReportsCenter,AnalyticsDashboard level2;
+    
+    class MyProfile,SecuritySettings level2;
 ```
 
 ## Usecase Highlevel

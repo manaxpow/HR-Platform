@@ -326,64 +326,84 @@ flowchart LR
 
 ## Usecase Highlevel
 
-![Usecase-highlevel](./images/usecase-highlevel.png)
+![usecase-highlevel](./images/usecase-highlevel.png)
 
 ## Swimlane Diagrams
 
 ### Core HR
+
 ![Employee Lifecycle](./images/swim-lane/employee-lifecycle.png)
 
 ### Workforce Tracking
+
 ![Workforce](./images/swim-lane/workforce.png)
 
 ### Recruitment
+
 ![Recruitment Hiring](./images/swim-lane/recruitment-hiring.png)
 
 ### Time & Attendance
+
 ![Attendance Leave](./images/swim-lane/attendance-leave.png)
 
 ### Payroll & Benefits
+
 ![Payroll](./images/swim-lane/payroll.png)
 
 ### Performance
+
 ![Performance](./images/swim-lane/performance.png)
 
 ### Platform
+
 ![User Access](./images/swim-lane/user-access.png)
 
 ### Compliance
+
 ![Compliance](./images/swim-lane/compliance.png)
 
 ### Analytics
+
 ![Analyze Report](./images/swim-lane/analyze-report.png)
 
 ### Projects
+
 ![Project Management](./images/swim-lane/project-management.png)
 
 ## Use Case Diagrams
+
 ### Core HR
+
 ![Core HR](./images/use-cases/core-hr.png)
 
 ### Workforce Tracking
+
 ![Workforce Tracking](./images/use-cases/workforce.png)
 
 ### Recruitment
+
 ![Recruitment](./images/use-cases/recruitment.png)
 
 ### Time & Attendance
+
 ![Time & Attendance](./images/use-cases/time-attendance.png)
 
 ### Payroll & Benefits
+
 ![Payroll & Benefits](./images/use-cases/benefit.png)
 
 ### Performance
+
 ![Performance](./images/use-cases/performance.png)
 
 ### Compliance
+
 ![Compliance](./images/use-cases/compliance.png)
 
 ### Projects
+
 ![Projects](./images/use-cases/project.png)
 
 ### Reports & Analytics
+
 ![Reports & Analytics](./images/use-cases/reports.png)

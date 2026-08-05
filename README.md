@@ -294,7 +294,7 @@ flowchart LR
 
 ## Usecase Highlevel
 
-![Usecase-highlevel-v2](./images/Usecase-highlevel-v2.png)
+![Usecase-highlevel-v2](./images/Usecase-highlevel-v3.png)
 
 ## Use Case Diagrams
 
@@ -304,35 +304,35 @@ flowchart LR
 
 ### Workforce Tracking
 
-![Workforce Tracking](./images/use-cases/workforce-v2.png)
+![Workforce Tracking](./images/use-cases/workforce-v3.png)
 
 ### Recruitment
 
-![Recruitment](./images/use-cases/recruitment-v2.png)
+![Recruitment](./images/use-cases/recruitment-v3.png)
 
 ### Time & Attendance
 
-![Time & Attendance](./images/use-cases/time-attendance-v2.png)
+![Time & Attendance](./images/use-cases/time-attendance-v3.png)
 
 ### Payroll & Benefits
 
-![Payroll & Benefits](./images/use-cases/payroll-v2.png)
+![Payroll & Benefits](./images/use-cases/payroll-v3.png)
 
 ### Performance
 
-![Performance](./images/use-cases/performance-v2.png)
+![Performance](./images/use-cases/performance-v3.png)
 
 ### Compliance
 
-![Compliance](./images/use-cases/compliance-v2.png)
+![Compliance](./images/use-cases/compliance-v3.png)
 
 ### Projects
 
-![Projects](./images/use-cases/project-v2.png)
+![Projects](./images/use-cases/project-v3.png)
 
 ### Reports & Analytics
 
-![Reports & Analytics](./images/use-cases/reports-v2.png)
+![Reports & Analytics](./images/use-cases/reports-v3.png)
 
 ## Swimlane Diagrams
 

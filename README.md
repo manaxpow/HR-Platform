@@ -142,6 +142,9 @@ flowchart LR
 
 ## Information Architecture
 
+### View link
+ -  [Visual Sitemap (Octopus.do)](https://octopus.do/o4k4me2eb2q)
+
 ```mermaid
 flowchart LR
 

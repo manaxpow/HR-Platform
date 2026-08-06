@@ -154,6 +154,7 @@ flowchart LR
     %% Dashboard
     %% =========================
     HR --> Dashboard["Dashboard"]
+
     Dashboard --> DashboardOverview["Dashboard Overview"]
     Dashboard --> TeamDashboard["Team Dashboard"]
     Dashboard --> ExecutiveDashboard["Executive Dashboard"]
@@ -177,14 +178,46 @@ flowchart LR
     %% =========================
     HR --> Recruitment["Recruitment"]
 
-    Recruitment --> JobList["Job List"]
-    JobList --> JobDetails["Job Details"]
+    Recruitment --> RecruitmentManagement["Recruitment Management"]
 
-    Recruitment --> CandidateList["Candidate List"]
-    CandidateList --> CandidateProfile["Candidate Profile"]
+    RecruitmentManagement --> RequirementManagement["Requirement Management"]
+    RequirementManagement --> AddRequirement["Add Requirement"]
 
-    Recruitment --> InterviewSchedule["Interview Schedule"]
-    Recruitment --> OnboardingTasks["Onboarding Tasks"]
+    RecruitmentManagement --> PublicJobAI["Public Job with AI"]
+
+    RecruitmentManagement --> GenerateRecruitmentContentAI["Generate Content Recruitment with AI"]
+
+    RecruitmentManagement --> ApplicantManagement["Applicant Management"]
+    ApplicantManagement --> AutoFilterAI["Auto Filter with AI"]
+    ApplicantManagement --> TransformCVApplication["Transform CV to Application"]
+
+    RecruitmentManagement --> ScheduleInterview["Schedule Interview"]
+    ScheduleInterview --> AddSchedule["Add Schedule"]
+
+    RecruitmentManagement --> ProcessInterviewee["Process Interviewee"]
+    ProcessInterviewee --> ApproveInterviewee["Approve"]
+    ProcessInterviewee --> RejectInterviewee["Reject"]
+
+    RecruitmentManagement --> ProcessCV["Process CV"]
+
+    Recruitment --> TemplateManagement["Template Management"]
+    TemplateManagement --> AddEmailTemplate["Add Email Template"]
+    TemplateManagement --> AddJDTemplate["Add JD Template"]
+
+    Recruitment --> Integration["Integration"]
+    Integration --> ConfigIntegration["Config Integration"]
+
+    Recruitment --> ProgressManagement["Progress Management"]
+
+    ProgressManagement --> OfferManagement["Offer Management"]
+    OfferManagement --> SendOffer["Send Offer"]
+    OfferManagement --> GetIntervieweeAcceptance["Get Interviewee Acceptance"]
+
+    ProgressManagement --> OnboardingManagement["Onboarding Management"]
+    OnboardingManagement --> SendOnboard["Send Onboard"]
+
+    Recruitment --> ManageMyAccount["Manage My Account"]
+    ManageMyAccount --> UpdateInformation["Update Information"]
 
     %% =========================
     %% Time & Attendance
@@ -196,7 +229,7 @@ flowchart LR
     Time --> LeaveRequests["Leave Requests"]
     Time --> LeaveBalance["Leave Balance"]
     Time --> ShiftSchedule["Shift Schedule"]
-    Time --> Clock["Clock In /Clock Out"]
+    Time --> Clock["Clock In / Clock Out"]
 
     %% =========================
     %% Tracking
@@ -264,35 +297,64 @@ flowchart LR
     %% STYLES
     %% =========================
     classDef root fill:#1E3A8A,color:#FFFFFF,stroke:#172554,stroke-width:3px,font-weight:bold;
-    classDef level1 fill:#DBEAFE,color:#1E3A8A,stroke:#2563EB,stroke-width:2px,font-weight:bold;
-    classDef level2 fill:#FEF3C7,color:#78350F,stroke:#D97706,stroke-width:1.5px,font-weight:bold;
-    classDef level3 fill:#FFFFFF,color:#1F2937,stroke:#94A3B8,stroke-width:1px;
+
+    classDef module fill:#DBEAFE,color:#1E3A8A,stroke:#2563EB,stroke-width:2px,font-weight:bold;
+
+    classDef mainScreen fill:#FCE7F3,color:#831843,stroke:#EC4899,stroke-width:2px,font-weight:bold;
+
+    classDef subScreen fill:#FEF3C7,color:#78350F,stroke:#D97706,stroke-width:1.5px,font-weight:bold;
+
+    classDef popup fill:#FFF7D6,color:#78350F,stroke:#F59E0B,stroke-width:1px,stroke-dasharray:5 3;
+
+    classDef detail fill:#FFFFFF,color:#1F2937,stroke:#94A3B8,stroke-width:1px;
 
     class HR root;
-    class Dashboard,People,Recruitment,Time,Tracking,Projects,Performance,Payroll,Reports,Account level1;
 
-    class DashboardOverview,TeamDashboard,ExecutiveDashboard level2;
+    class Dashboard,People,Recruitment,Time,Tracking,Projects,Performance,Payroll,Reports,Account module;
 
-    class EmployeeDirectory,OrganizationChart,Departments,Positions,EmployeeDocuments,CompanyPolicies level2;
-    class EmployeeProfile level3;
+    %% Dashboard
+    class DashboardOverview,TeamDashboard,ExecutiveDashboard subScreen;
 
-    class JobList,CandidateList,InterviewSchedule,OnboardingTasks level2;
-    class JobDetails,CandidateProfile level3;
+    %% People
+    class EmployeeDirectory,OrganizationChart,Departments,Positions,EmployeeDocuments,CompanyPolicies subScreen;
+    class EmployeeProfile detail;
 
-    class AttendanceDashboard,AttendanceLog,LeaveRequests,LeaveBalance,ShiftSchedule,Clock level2;
+    %% Recruitment Main Screens
+    class RecruitmentDashboard,RecruitmentManagement,TemplateManagement,Integration,ProgressManagement mainScreen;
 
-    class TimeTracking,Timesheets,ActivityMonitoring,Screenshots,ProductivityReport,GPSTracking level2;
+    %% Recruitment Sub Screens
+    class RequirementManagement,PublicJobAI,GenerateRecruitmentContentAI,ApplicantManagement,ScheduleInterview,ProcessInterviewee,ProcessCV subScreen;
 
-    class ProjectList,TaskBoard,MyTasks,TimesheetApproval,ProjectReports level2;
-    class ProjectDetails level3;
+    class OfferManagement,OnboardingManagement,ManageMyAccount subScreen;
 
-    class Goals,PerformanceReviews,GiveFeedback,OneOnOne,PerformanceInsights level2;
+    %% Recruitment Popups
+    class AddRequirement,AutoFilterAI,TransformCVApplication,AddSchedule,ApproveInterviewee,RejectInterviewee popup;
 
-    class PayrollRun,Payslips,Benefits,PayrollReports level2;
+    class AddEmailTemplate,AddJDTemplate,ConfigIntegration popup;
 
-    class ReportsCenter,AnalyticsDashboard level2;
+    class SendOffer,GetIntervieweeAcceptance,SendOnboard,UpdateInformation popup;
 
-    class MyProfile,SecuritySettings level2;
+    %% Time & Attendance
+    class AttendanceDashboard,AttendanceLog,LeaveRequests,LeaveBalance,ShiftSchedule,Clock subScreen;
+
+    %% Tracking
+    class TimeTracking,Timesheets,ActivityMonitoring,Screenshots,ProductivityReport,GPSTracking subScreen;
+
+    %% Projects
+    class ProjectList,TaskBoard,MyTasks,TimesheetApproval,ProjectReports subScreen;
+    class ProjectDetails detail;
+
+    %% Performance
+    class Goals,PerformanceReviews,GiveFeedback,OneOnOne,PerformanceInsights subScreen;
+
+    %% Payroll
+    class PayrollRun,Payslips,Benefits,PayrollReports subScreen;
+
+    %% Reports
+    class ReportsCenter,AnalyticsDashboard subScreen;
+
+    %% Account
+    class MyProfile,SecuritySettings subScreen;
 ```
 
 ## Usecase Highlevel

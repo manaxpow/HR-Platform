@@ -1,4 +1,6 @@
-# HR Platform Feature Map
+﻿# HR Platform Feature Map
+
+[Figma Design](https://www.figma.com/design/zdmEvaHXfHBNyfO5F5zDxh/HR-Platform?node-id=0-1&p=f&t=5rI3iaCBTB84RRuS-0)
 
 ```mermaid
 flowchart LR
@@ -150,152 +152,227 @@ flowchart LR
 
     HR["HR Platform"]
 
-    %% =========================
-    %% Dashboard
-    %% =========================
+    %% =====================================================
+    %% DASHBOARD
+    %% =====================================================
     HR --> Dashboard["Dashboard"]
 
-    Dashboard --> DashboardOverview["Dashboard Overview"]
-    Dashboard --> TeamDashboard["Team Dashboard"]
-    Dashboard --> ExecutiveDashboard["Executive Dashboard"]
 
-    %% =========================
-    %% People
-    %% =========================
+    %% =====================================================
+    %% PEOPLE
+    %% =====================================================
     HR --> People["People"]
 
-    People --> EmployeeDirectory["Employee Directory"]
-    EmployeeDirectory --> EmployeeProfile["Employee Profile"]
+    People --> EmployeeManagement["Employee Management"]
+    EmployeeManagement --> EmployeeDetail["Employee Detail"]
 
     People --> OrganizationChart["Organization Chart"]
-    People --> Departments["Departments"]
-    People --> Positions["Positions"]
+
+    People --> DepartmentManagement["Department Management"]
+    DepartmentManagement --> DepartmentDetail["Department Detail"]
+
+    People --> PositionManagement["Position Management"]
+    PositionManagement --> PositionDetail["Position Detail"]
+
     People --> EmployeeDocuments["Employee Documents"]
     People --> CompanyPolicies["Company Policies"]
 
-    %% =========================
-    %% Recruitment
-    %% =========================
+
+    %% =====================================================
+    %% RECRUITMENT
+    %% =====================================================
     HR --> Recruitment["Recruitment"]
 
     Recruitment --> RecruitmentManagement["Recruitment Management"]
+    Recruitment --> Integration["Integration"]
+    Recruitment --> TemplateManagement["Template Management"]
 
+
+    %% Recruitment Management
+    RecruitmentManagement --> JobManagement["Job Management"]
+    RecruitmentManagement --> ApplicationManagement["Application Management"]
     RecruitmentManagement --> RequirementManagement["Requirement Management"]
+    RecruitmentManagement --> OfferManagement["Offer Management"]
+    RecruitmentManagement --> OnboardingManagement["Onboarding Management"]
+    RecruitmentManagement --> ScheduleManagement["Schedule Management"]
+    RecruitmentManagement --> ProcessInterview["Process Interview"]
+
+
+    %% Job
+    JobManagement --> GenerateRecruitmentContentAI["AI Generate Recruitment Content"]
+    JobManagement --> PublicJobAI["Public Job With AI"]
+
+
+    %% Application
+    ApplicationManagement --> AutoFilterAI["Auto Filter With AI"]
+    ApplicationManagement --> TransformCVApplication["Transform CV to Application"]
+
+
+    %% Requirement
     RequirementManagement --> AddRequirement["Add Requirement"]
 
-    RecruitmentManagement --> PublicJobAI["Public Job with AI"]
 
-    RecruitmentManagement --> GenerateRecruitmentContentAI["Generate Content Recruitment with AI"]
-
-    RecruitmentManagement --> ApplicantManagement["Applicant Management"]
-    ApplicantManagement --> AutoFilterAI["Auto Filter with AI"]
-    ApplicantManagement --> TransformCVApplication["Transform CV to Application"]
-
-    RecruitmentManagement --> ScheduleInterview["Schedule Interview"]
-    ScheduleInterview --> AddSchedule["Add Schedule"]
-
-    RecruitmentManagement --> ProcessInterviewee["Process Interviewee"]
-    ProcessInterviewee --> ApproveInterviewee["Approve"]
-    ProcessInterviewee --> RejectInterviewee["Reject"]
-
-    RecruitmentManagement --> ProcessCV["Process CV"]
-
-    Recruitment --> TemplateManagement["Template Management"]
-    TemplateManagement --> AddEmailTemplate["Add Email Template"]
-    TemplateManagement --> AddJDTemplate["Add JD Template"]
-
-    Recruitment --> Integration["Integration"]
-    Integration --> ConfigIntegration["Config Integration"]
-
-    Recruitment --> ProgressManagement["Progress Management"]
-
-    ProgressManagement --> OfferManagement["Offer Management"]
+    %% Offer
     OfferManagement --> SendOffer["Send Offer"]
-    OfferManagement --> GetIntervieweeAcceptance["Get Interviewee Acceptance"]
 
-    ProgressManagement --> OnboardingManagement["Onboarding Management"]
-    OnboardingManagement --> SendOnboard["Send Onboard"]
 
-    Recruitment --> ManageMyAccount["Manage My Account"]
-    ManageMyAccount --> UpdateInformation["Update Information"]
+    %% Onboarding
+    OnboardingManagement --> SendOnboarding["Send Onboarding"]
 
-    %% =========================
-    %% Time & Attendance
-    %% =========================
-    HR --> Time["Time & Attendance"]
 
-    Time --> AttendanceDashboard["Attendance Dashboard"]
-    Time --> AttendanceLog["Attendance Log"]
-    Time --> LeaveRequests["Leave Requests"]
-    Time --> LeaveBalance["Leave Balance"]
-    Time --> ShiftSchedule["Shift Schedule"]
-    Time --> Clock["Clock In / Clock Out"]
+    %% Schedule
+    ScheduleManagement --> AddSchedule["Add Schedule"]
 
-    %% =========================
-    %% Tracking
-    %% =========================
+
+    %% Integration
+    Integration --> IntegrationDetail["Integration Detail"]
+    IntegrationDetail --> ConfigIntegration["Config Integration"]
+
+
+    %% Template
+    TemplateManagement --> AddTemplate["Add Template"]
+
+
+    %% =====================================================
+    %% TIME & ATTENDANCE
+    %% =====================================================
+    HR --> TimeAttendance["Time & Attendance"]
+
+    TimeAttendance --> AttendanceManagement["Attendance Management"]
+    AttendanceManagement --> AttendanceDetail["Attendance Detail"]
+
+    TimeAttendance --> LeaveManagement["Leave Management"]
+    LeaveManagement --> LeaveDetail["Leave Request Detail"]
+
+    TimeAttendance --> ShiftManagement["Shift Management"]
+    TimeAttendance --> Clock["Clock In / Clock Out"]
+
+
+    %% =====================================================
+    %% TRACKING
+    %% =====================================================
     HR --> Tracking["Tracking"]
 
-    Tracking --> TimeTracking["Time Tracking"]
-    Tracking --> Timesheets["Timesheets"]
-    Tracking --> ActivityMonitoring["Activity Monitoring"]
-    Tracking --> Screenshots["Screenshots"]
-    Tracking --> ProductivityReport["Productivity Report"]
-    Tracking --> GPSTracking["GPS Tracking"]
+    Tracking --> TrackingManagement["Tracking Management"]
 
-    %% =========================
-    %% Projects
-    %% =========================
+    Tracking --> TimeTracking["Time Tracking"]
+
+    Tracking --> TimesheetManagement["Timesheet Management"]
+    TimesheetManagement --> TimesheetDetail["Timesheet Detail"]
+
+    Tracking --> ActivityMonitoring["Activity Monitoring"]
+    ActivityMonitoring --> ActivityDetail["Activity Detail"]
+
+    Tracking --> Screenshots["Screenshots"]
+
+    Tracking --> Productivity["Productivity"]
+    Productivity --> ProductivityDetail["Productivity Detail"]
+
+    Tracking --> GPSTracking["GPS Tracking"]
+    GPSTracking --> LocationHistory["Employee Location History"]
+
+
+    %% =====================================================
+    %% PROJECTS
+    %% =====================================================
     HR --> Projects["Projects"]
 
-    Projects --> ProjectList["Project List"]
-    ProjectList --> ProjectDetails["Project Details"]
+    Projects --> ProjectManagement["Project Management"]
+    ProjectManagement --> ProjectDetail["Project Detail"]
 
-    Projects --> TaskBoard["Task Board"]
+    Projects --> TaskManagement["Task Management"]
+    TaskManagement --> TaskBoard["Task Board"]
+    TaskManagement --> TaskDetail["Task Detail"]
+
     Projects --> MyTasks["My Tasks"]
+
     Projects --> TimesheetApproval["Timesheet Approval"]
+    TimesheetApproval --> ProjectTimesheetDetail["Timesheet Detail"]
+
     Projects --> ProjectReports["Project Reports"]
 
-    %% =========================
-    %% Performance
-    %% =========================
+
+    %% =====================================================
+    %% PERFORMANCE
+    %% =====================================================
     HR --> Performance["Performance"]
 
-    Performance --> Goals["Goals"]
-    Performance --> PerformanceReviews["Performance Reviews"]
-    Performance --> GiveFeedback["Give Feedback"]
+    Performance --> PerformanceManagement["Performance Management"]
+
+    Performance --> GoalManagement["Goal Management"]
+    GoalManagement --> GoalDetail["Goal Detail"]
+
+    Performance --> ReviewManagement["Review Management"]
+    ReviewManagement --> ReviewDetail["Review Detail"]
+
+    Performance --> Feedback["Feedback"]
+
     Performance --> OneOnOne["1-on-1 Meetings"]
+    OneOnOne --> OneOnOneDetail["Meeting Detail"]
+
     Performance --> PerformanceInsights["Performance Insights"]
 
-    %% =========================
-    %% Payroll
-    %% =========================
+
+    %% =====================================================
+    %% PAYROLL
+    %% =====================================================
     HR --> Payroll["Payroll"]
 
+    Payroll --> PayrollManagement["Payroll Management"]
+
     Payroll --> PayrollRun["Payroll Run"]
-    Payroll --> Payslips["Payslips"]
-    Payroll --> Benefits["Benefits"]
+    PayrollRun --> PayrollDetail["Payroll Detail"]
+
+    Payroll --> PayslipManagement["Payslip Management"]
+    PayslipManagement --> PayslipDetail["Payslip Detail"]
+
+    Payroll --> BenefitManagement["Benefit Management"]
+
     Payroll --> PayrollReports["Payroll Reports"]
 
-    %% =========================
-    %% Reports
-    %% =========================
+
+    %% =====================================================
+    %% REPORTS & ANALYTICS
+    %% =====================================================
     HR --> Reports["Reports & Analytics"]
 
-    Reports --> ReportsCenter["Reports Center"]
     Reports --> AnalyticsDashboard["Analytics Dashboard"]
 
-    %% =========================
-    %% Account
-    %% =========================
-    HR --> Account["Account & Settings"]
+    Reports --> ReportsCenter["Reports Center"]
+
+    ReportsCenter --> RecruitmentReports["Recruitment Reports"]
+    ReportsCenter --> AttendanceReports["Attendance Reports"]
+    ReportsCenter --> TrackingReports["Tracking Reports"]
+    ReportsCenter --> ProjectAnalytics["Project Reports"]
+    ReportsCenter --> PerformanceReports["Performance Reports"]
+    ReportsCenter --> PayrollAnalytics["Payroll Reports"]
+
+
+    %% =====================================================
+    %% ADMINISTRATION
+    %% =====================================================
+    HR --> Administration["Administration"]
+
+    Administration --> UserManagement["User Management"]
+    Administration --> RolesPermissions["Roles & Permissions"]
+    Administration --> CompanySettings["Company Settings"]
+    Administration --> SystemSettings["System Settings"]
+
+
+    %% =====================================================
+    %% MY ACCOUNT
+    %% =====================================================
+    HR --> Account["My Account"]
 
     Account --> MyProfile["My Profile"]
-    Account --> SecuritySettings["Security Settings"]
+    Account --> Security["Security"]
+    Account --> NotificationSettings["Notification Settings"]
 
-    %% =========================
+
+    %% =====================================================
     %% STYLES
-    %% =========================
+    %% =====================================================
+
     classDef root fill:#1E3A8A,color:#FFFFFF,stroke:#172554,stroke-width:3px,font-weight:bold;
 
     classDef module fill:#DBEAFE,color:#1E3A8A,stroke:#2563EB,stroke-width:2px,font-weight:bold;
@@ -304,57 +381,81 @@ flowchart LR
 
     classDef subScreen fill:#FEF3C7,color:#78350F,stroke:#D97706,stroke-width:1.5px,font-weight:bold;
 
-    classDef popup fill:#FFF7D6,color:#78350F,stroke:#F59E0B,stroke-width:1px,stroke-dasharray:5 3;
-
     classDef detail fill:#FFFFFF,color:#1F2937,stroke:#94A3B8,stroke-width:1px;
 
+    classDef action fill:#FFF7D6,color:#78350F,stroke:#F59E0B,stroke-width:1px,stroke-dasharray:5 3;
+
+
+    %% ROOT
     class HR root;
 
-    class Dashboard,People,Recruitment,Time,Tracking,Projects,Performance,Payroll,Reports,Account module;
 
-    %% Dashboard
-    class DashboardOverview,TeamDashboard,ExecutiveDashboard subScreen;
+    %% MODULES
+    class Dashboard,People,Recruitment,TimeAttendance,Tracking,Projects,Performance,Payroll,Reports,Administration,Account module;
 
-    %% People
-    class EmployeeDirectory,OrganizationChart,Departments,Positions,EmployeeDocuments,CompanyPolicies subScreen;
-    class EmployeeProfile detail;
 
-    %% Recruitment Main Screens
-    class RecruitmentDashboard,RecruitmentManagement,TemplateManagement,Integration,ProgressManagement mainScreen;
+    %% MAIN / MANAGEMENT PAGES
+    class EmployeeManagement,DepartmentManagement,PositionManagement mainScreen;
 
-    %% Recruitment Sub Screens
-    class RequirementManagement,PublicJobAI,GenerateRecruitmentContentAI,ApplicantManagement,ScheduleInterview,ProcessInterviewee,ProcessCV subScreen;
+    class RecruitmentManagement,Integration,TemplateManagement mainScreen;
 
-    class OfferManagement,OnboardingManagement,ManageMyAccount subScreen;
+    class AttendanceManagement,LeaveManagement,ShiftManagement mainScreen;
 
-    %% Recruitment Popups
-    class AddRequirement,AutoFilterAI,TransformCVApplication,AddSchedule,ApproveInterviewee,RejectInterviewee popup;
+    class TrackingManagement,TimesheetManagement mainScreen;
 
-    class AddEmailTemplate,AddJDTemplate,ConfigIntegration popup;
+    class ProjectManagement,TaskManagement mainScreen;
 
-    class SendOffer,GetIntervieweeAcceptance,SendOnboard,UpdateInformation popup;
+    class PerformanceManagement,GoalManagement,ReviewManagement mainScreen;
 
-    %% Time & Attendance
-    class AttendanceDashboard,AttendanceLog,LeaveRequests,LeaveBalance,ShiftSchedule,Clock subScreen;
+    class PayrollManagement,PayrollRun,PayslipManagement,BenefitManagement mainScreen;
 
-    %% Tracking
-    class TimeTracking,Timesheets,ActivityMonitoring,Screenshots,ProductivityReport,GPSTracking subScreen;
+    class ReportsCenter,AnalyticsDashboard mainScreen;
 
-    %% Projects
-    class ProjectList,TaskBoard,MyTasks,TimesheetApproval,ProjectReports subScreen;
-    class ProjectDetails detail;
+    class UserManagement,RolesPermissions,CompanySettings,SystemSettings mainScreen;
 
-    %% Performance
-    class Goals,PerformanceReviews,GiveFeedback,OneOnOne,PerformanceInsights subScreen;
 
-    %% Payroll
-    class PayrollRun,Payslips,Benefits,PayrollReports subScreen;
+    %% SUB SCREENS
+    class OrganizationChart,EmployeeDocuments,CompanyPolicies subScreen;
 
-    %% Reports
-    class ReportsCenter,AnalyticsDashboard subScreen;
+    class JobManagement,ApplicationManagement,RequirementManagement,OfferManagement,OnboardingManagement,ScheduleManagement,ProcessInterview subScreen;
 
-    %% Account
-    class MyProfile,SecuritySettings subScreen;
+    class IntegrationDetail subScreen;
+
+    class Clock subScreen;
+
+    class TimeTracking,ActivityMonitoring,Screenshots,Productivity,GPSTracking subScreen;
+
+    class TaskBoard,MyTasks,TimesheetApproval,ProjectReports subScreen;
+
+    class Feedback,OneOnOne,PerformanceInsights subScreen;
+
+    class PayrollReports subScreen;
+
+    class RecruitmentReports,AttendanceReports,TrackingReports,ProjectAnalytics,PerformanceReports,PayrollAnalytics subScreen;
+
+    class MyProfile,Security,NotificationSettings subScreen;
+
+
+    %% DETAIL PAGES
+    class EmployeeDetail,DepartmentDetail,PositionDetail detail;
+
+    class AttendanceDetail,LeaveDetail detail;
+
+    class TimesheetDetail,ActivityDetail,ProductivityDetail,LocationHistory detail;
+
+    class ProjectDetail,TaskDetail,ProjectTimesheetDetail detail;
+
+    class GoalDetail,ReviewDetail,OneOnOneDetail detail;
+
+    class PayrollDetail,PayslipDetail detail;
+
+
+    %% ACTION / POPUP / FLOW
+    class GenerateRecruitmentContentAI,PublicJobAI,AutoFilterAI,TransformCVApplication action;
+
+    class AddRequirement,SendOffer,SendOnboarding,AddSchedule action;
+
+    class ConfigIntegration,AddTemplate action;
 ```
 
 ## Usecase Highlevel

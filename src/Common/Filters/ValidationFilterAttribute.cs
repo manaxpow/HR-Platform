@@ -1,11 +1,9 @@
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using FluentValidation;
-using HR_Platform.Common.Exceptions;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.DependencyInjection;
-
-namespace HR_Platform.Common.Filters;
 
 public class ValidationFilterAttribute : IAsyncActionFilter
 {

@@ -1,7 +1,5 @@
 using System;
 
-namespace HR_Platform.Common.Exceptions;
-
 public class ConflictException : Exception
 {
     public ConflictException(string message)

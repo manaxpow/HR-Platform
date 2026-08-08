@@ -1,3 +1,4 @@
+using System;
 using Microsoft.OpenApi;
 
 public static class SwaggerExtension

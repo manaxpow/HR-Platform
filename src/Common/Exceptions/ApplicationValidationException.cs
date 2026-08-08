@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 
-namespace HR_Platform.Common.Exceptions;
-
 public sealed class ApplicationValidationException : Exception
 {
     public ApplicationValidationException(IDictionary<string, string[]> errors)

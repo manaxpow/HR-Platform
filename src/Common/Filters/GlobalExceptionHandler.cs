@@ -1,4 +1,4 @@
-using HR_Platform.Common.Exceptions;
+using System;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 

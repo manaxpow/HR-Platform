@@ -1,3 +1,5 @@
+using System;
+
 public class JwtOptions
 {
     public const string SectionName = "Jwt";

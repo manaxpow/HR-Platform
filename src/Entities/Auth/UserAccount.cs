@@ -23,6 +23,10 @@ public class UserAccount
 
     public bool IsActive { get; set; }
 
+    public string? RefreshToken { get; set; }
+
+    public DateTime? RefreshTokenExpiryTime { get; set; }
+
     public DateTime LastLoginAt { get; set; }
 
     public DateTime CreatedAt { get; set; }

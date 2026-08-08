@@ -107,22 +107,19 @@ flowchart TB
     Integration -.->|"Email / Job Platform"| ApplicationSource
 ```
 
-## Authentication & Organization ERD
+## 1. Authentication & Organization ERD
 
 ```mermaid
 erDiagram
 
     ROLE ||--o{ USER_ACCOUNT : assigned_to
-
     EMPLOYEE ||--o| USER_ACCOUNT : has
 
     DEPARTMENT ||--o{ POSITION : contains
     DEPARTMENT ||--o{ EMPLOYEE : has
-
     POSITION ||--o{ EMPLOYEE : assigned_to
 
     EMPLOYEE ||--o| DEPARTMENT : manages
-
 
     ROLE {
         uuid id PK
@@ -187,13 +184,65 @@ erDiagram
     }
 ```
 
-## Recruitment Process ERD
+## 2. Recruitment Requirement & Job ERD
+
+```mermaid
+erDiagram
+
+    DEPARTMENT ||--o{ RECRUITMENT_REQUIREMENT : requests
+    POSITION ||--o{ RECRUITMENT_REQUIREMENT : for
+    EMPLOYEE ||--o{ RECRUITMENT_REQUIREMENT : manages
+
+    RECRUITMENT_REQUIREMENT ||--o{ JOB : creates
+
+    DEPARTMENT ||--o{ JOB : belongs_to
+    POSITION ||--o{ JOB : hires_for
+    EMPLOYEE ||--o{ JOB : hiring_manager
+
+    RECRUITMENT_REQUIREMENT {
+        uuid id PK
+        uuid department_id FK
+        uuid position_id FK
+        uuid hiring_manager_id FK
+        string title
+        int hiring_quantity
+        string priority
+        string employment_type
+        string work_location
+        date expected_start_date
+        date target_close_date
+        string reason_for_hiring
+        text description
+        string status
+        datetime created_at
+        datetime updated_at
+    }
+
+    JOB {
+        uuid id PK
+        uuid requirement_id FK
+        uuid department_id FK
+        uuid position_id FK
+        uuid hiring_manager_id FK
+        string title
+        text description
+        string location
+        string employment_type
+        string status
+        datetime published_at
+        datetime closed_at
+        datetime created_at
+        datetime updated_at
+    }
+```
+
+## 3. Recruitment Process ERD
 
 ```mermaid
 erDiagram
 
     %% =========================
-    %% CANDIDATE / APPLICATION
+    %% APPLICATION
     %% =========================
 
     CANDIDATE ||--o{ APPLICATION : submits
@@ -263,13 +312,12 @@ erDiagram
         uuid id PK
         uuid application_id FK
         string round
-        datetime start_time
-        datetime end_time
-        string location
-        string meeting_url
-        string external_event_id
+        date interview_date
+        time start_time
+        int duration_minutes
+        string room
+        string meeting_type
         string status
-        text notes
         datetime created_at
         datetime updated_at
     }
@@ -278,7 +326,7 @@ erDiagram
         uuid id PK
         uuid interview_id FK
         uuid employee_id FK
-        string role
+        string participant_role
         string response_status
     }
 
@@ -291,8 +339,10 @@ erDiagram
         decimal problem_solving_score
         decimal culture_fit_score
         decimal overall_score
-        string recommendation
+        text strengths
+        text concerns
         text feedback
+        string recommendation
         datetime evaluated_at
     }
 
@@ -307,12 +357,17 @@ erDiagram
     OFFER {
         uuid id PK
         uuid application_id FK
-        uuid created_by FK
+        uuid template_id FK
+        uuid recruiter_id FK
+        uuid integration_id FK
         decimal salary
         string currency
+        string employment_type
         date start_date
         date expiry_date
-        string employment_type
+        text benefits_notes
+        string email_subject
+        text rendered_content
         string status
         datetime sent_at
         datetime responded_at
@@ -327,14 +382,18 @@ erDiagram
 
     OFFER ||--o| ONBOARDING : starts
     ONBOARDING ||--o{ ONBOARDING_TASK : contains
-    EMPLOYEE ||--o{ ONBOARDING_TASK : assigned
 
     ONBOARDING {
         uuid id PK
         uuid offer_id FK
+        uuid template_id FK
+        uuid integration_id FK
         date start_date
-        date expected_completion_date
+        string email_subject
+        text rendered_content
         string status
+        datetime sent_at
+        datetime completed_at
         datetime created_at
         datetime updated_at
     }
@@ -342,16 +401,18 @@ erDiagram
     ONBOARDING_TASK {
         uuid id PK
         uuid onboarding_id FK
-        uuid assigned_to FK
+        uuid template_task_id FK
         string title
         text description
-        date due_date
+        boolean is_required
         string status
         datetime completed_at
+        datetime created_at
+        datetime updated_at
     }
 ```
 
-## Template & Integration ERD
+## 4. Template & Integration ERD
 
 ```mermaid
 erDiagram
@@ -360,18 +421,28 @@ erDiagram
     %% TEMPLATE
     %% =========================
 
-    EMPLOYEE ||--o{ TEMPLATE : creates
+    TEMPLATE ||--o{ TEMPLATE_TASK : contains
 
     TEMPLATE {
         uuid id PK
-        uuid created_by FK
         string name
         string type
-        string subject
+        string description
+        string email_subject
         text content
         string status
         datetime created_at
         datetime updated_at
+    }
+
+    TEMPLATE_TASK {
+        uuid id PK
+        uuid template_id FK
+        string title
+        text description
+        int display_order
+        boolean is_required
+        boolean is_active
     }
 
 
@@ -380,16 +451,24 @@ erDiagram
     %% =========================
 
     INTEGRATION ||--o{ JOB_PUBLICATION : publishes
-    JOB ||--o{ JOB_PUBLICATION : has
+    JOB ||--o{ JOB_PUBLICATION : published_as
 
     INTEGRATION ||--o{ CALENDAR_EVENT : syncs
-    INTERVIEW ||--o| CALENDAR_EVENT : has
+    INTERVIEW ||--o| CALENDAR_EVENT : synced_to
 
     INTEGRATION {
         uuid id PK
         string name
         string provider
         string type
+        string account_workspace
+        string description
+        string client_id
+        string encrypted_client_secret
+        string callback_url
+        string sync_mode
+        int sync_frequency_minutes
+        string data_access
         string status
         datetime connected_at
         datetime last_sync_at
@@ -414,7 +493,7 @@ erDiagram
         uuid integration_id FK
         string external_event_id
         string meeting_url
-        string status
+        string sync_status
         datetime synced_at
         datetime created_at
         datetime updated_at

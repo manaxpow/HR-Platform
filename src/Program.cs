@@ -1,3 +1,5 @@
+using FluentValidation;
+using HR_Platform.Common.Filters;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 
@@ -9,9 +11,16 @@ builder.Host.UseSerilog((context, configuration) =>
 });
 
 // Add services to the container.
+builder.Services.AddSwaggerWithJwt();
+
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
-builder.Services.AddControllers();
+builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<ValidationFilterAttribute>();
+});
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();

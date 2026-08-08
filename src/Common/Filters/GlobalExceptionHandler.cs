@@ -27,11 +27,12 @@ public sealed class GlobalExceptionHandler(
                 Detail = ex.Message,
             },
 
-            ValidationException ex => new ProblemDetails
+            ApplicationValidationException ex => new ProblemDetails
             {
                 Status = StatusCodes.Status400BadRequest,
                 Title = "Validation failed",
                 Detail = ex.Message,
+                Extensions = { { "errors", ex.Errors } },
             },
 
             ConflictException ex => new ProblemDetails

@@ -166,3 +166,6 @@ dotnet_diagnostic.SA1204.severity = warning
 # Empty lines at beginning/end
 dotnet_diagnostic.SA1505.severity = warning
 dotnet_diagnostic.SA1508.severity = warning
+
+[**/Migrations/*.cs]
+dotnet_diagnostic.SA1413.severity = none

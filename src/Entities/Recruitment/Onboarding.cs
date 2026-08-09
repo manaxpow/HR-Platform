@@ -9,9 +9,15 @@ public class Onboarding
 
     public Guid OfferId { get; set; }
 
+    public Offer Offer { get; set; } = null!;
+
     public Guid TemplateId { get; set; }
 
+    public Template Template { get; set; } = null!;
+
     public Guid IntegrationId { get; set; }
+
+    public Integration Integration { get; set; } = null!;
 
     public DateTime StartDate { get; set; }
 

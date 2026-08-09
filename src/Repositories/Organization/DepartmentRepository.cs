@@ -45,14 +45,18 @@ public class DepartmentRepository : IDepartmentRepository
 
     public async Task<Department?> GetByIdAsync(Guid id, bool includeEmployees = false, bool includePositions = false)
     {
-        // Notice: Depending on Navigation Properties in Department.cs (if they exist)
-        // If not, we might not be able to Include directly unless we map it.
-        // For now we will just return the department and handle include manually or add nav props later.
         var query = _context.Departments.AsQueryable();
 
-        // If you had nav props:
-        // if (includeEmployees) query = query.Include(d => d.Employees);
-        // if (includePositions) query = query.Include(d => d.Positions);
+        if (includeEmployees)
+        {
+            query = query.Include(d => d.Employees);
+        }
+
+        if (includePositions)
+        {
+            query = query.Include(d => d.Positions);
+        }
+
         return await query.FirstOrDefaultAsync(d => d.Id == id);
     }
 

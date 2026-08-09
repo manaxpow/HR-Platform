@@ -9,11 +9,19 @@ public class Offer
 
     public Guid ApplicationId { get; set; }
 
+    public Application Application { get; set; } = null!;
+
     public Guid TemplateId { get; set; }
+
+    public Template Template { get; set; } = null!;
 
     public Guid RecruiterId { get; set; }
 
+    public Employee Recruiter { get; set; } = null!;
+
     public Guid IntegrationId { get; set; }
+
+    public Integration Integration { get; set; } = null!;
 
     public decimal Salary { get; set; }
 

@@ -9,7 +9,11 @@ public class InterviewEvaluation
 
     public Guid InterviewId { get; set; }
 
+    public Interview Interview { get; set; } = null!;
+
     public Guid EvaluatorId { get; set; }
+
+    public Employee Evaluator { get; set; } = null!;
 
     public decimal TechnicalScore { get; set; }
 

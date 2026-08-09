@@ -6,10 +6,12 @@ public class UserAccount
     public Guid Id { get; set; }
 
     public Guid EmployeeId { get; set; }
-    public Employee? Employee { get; set; }
+
+    public Employee Employee { get; set; } = null!;
 
     public Guid RoleId { get; set; }
-    public Role? Role { get; set; }
+
+    public Role Role { get; set; } = null!;
 
     public string Username { get; set; } = string.Empty;
 

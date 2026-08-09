@@ -9,9 +9,15 @@ public class RecruitmentRequirement
 
     public Guid DepartmentId { get; set; }
 
+    public Department Department { get; set; } = null!;
+
     public Guid PositionId { get; set; }
 
+    public Position Position { get; set; } = null!;
+
     public Guid HiringManagerId { get; set; }
+
+    public Employee HiringManager { get; set; } = null!;
 
     public string Title { get; set; } = string.Empty;
 

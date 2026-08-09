@@ -7,6 +7,6 @@ public class CvConfiguration : IEntityTypeConfiguration<Cv>
     public void Configure(EntityTypeBuilder<Cv> builder)
     {
         builder.HasKey(x => x.Id);
-        builder.HasOne<Application>().WithMany().HasForeignKey(x => x.ApplicationId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Application).WithMany().HasForeignKey(x => x.ApplicationId).OnDelete(DeleteBehavior.Restrict);
     }
 }

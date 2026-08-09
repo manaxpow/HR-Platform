@@ -9,6 +9,8 @@ public class Cv
 
     public Guid ApplicationId { get; set; }
 
+    public Application Application { get; set; } = null!;
+
     public string FileName { get; set; } = string.Empty;
 
     public string FileUrl { get; set; } = string.Empty;

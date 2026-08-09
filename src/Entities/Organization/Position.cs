@@ -9,6 +9,10 @@ public class Position
 
     public Guid DepartmentId { get; set; }
 
+    public Department Department { get; set; } = null!;
+
+    public ICollection<Employee> Employees { get; set; } = new List<Employee>();
+
     public string Title { get; set; } = string.Empty;
 
     public string Code { get; set; } = string.Empty;

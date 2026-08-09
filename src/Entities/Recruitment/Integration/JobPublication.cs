@@ -9,7 +9,11 @@ public class JobPublication
 
     public Guid JobId { get; set; }
 
+    public Job Job { get; set; } = null!;
+
     public Guid IntegrationId { get; set; }
+
+    public Integration Integration { get; set; } = null!;
 
     public string ExternalJobId { get; set; } = string.Empty;
 

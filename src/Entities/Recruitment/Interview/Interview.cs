@@ -9,6 +9,12 @@ public class Interview
 
     public Guid ApplicationId { get; set; }
 
+    public Application Application { get; set; } = null!;
+
+    public ICollection<InterviewParticipant> Participants { get; set; } = new List<InterviewParticipant>();
+
+    public ICollection<InterviewEvaluation> Evaluations { get; set; } = new List<InterviewEvaluation>();
+
     public string Round { get; set; } = string.Empty;
 
     public DateTime InterviewDate { get; set; }

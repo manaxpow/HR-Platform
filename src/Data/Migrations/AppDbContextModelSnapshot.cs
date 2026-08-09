@@ -30,6 +30,9 @@ namespace _.Migrations
                     b.Property<decimal>("AiScore")
                         .HasColumnType("numeric");
 
+                    b.Property<Guid?>("ApplicationSourceId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime>("AppliedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -60,6 +63,8 @@ namespace _.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ApplicationSourceId");
 
                     b.HasIndex("CandidateId");
 
@@ -1137,259 +1142,333 @@ namespace _.Migrations
 
             modelBuilder.Entity("Application", b =>
                 {
-                    b.HasOne("Candidate", null)
-                        .WithMany()
+                    b.HasOne("ApplicationSource", null)
+                        .WithMany("Applications")
+                        .HasForeignKey("ApplicationSourceId");
+
+                    b.HasOne("Candidate", "Candidate")
+                        .WithMany("Applications")
                         .HasForeignKey("CandidateId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Job", null)
+                    b.HasOne("Job", "Job")
                         .WithMany()
                         .HasForeignKey("JobId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Employee", null)
+                    b.HasOne("Employee", "Owner")
                         .WithMany()
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("ApplicationSource", null)
+                    b.HasOne("ApplicationSource", "Source")
                         .WithMany()
                         .HasForeignKey("SourceId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Candidate");
+
+                    b.Navigation("Job");
+
+                    b.Navigation("Owner");
+
+                    b.Navigation("Source");
                 });
 
             modelBuilder.Entity("CalendarEvent", b =>
                 {
-                    b.HasOne("Integration", null)
+                    b.HasOne("Integration", "Integration")
                         .WithMany()
                         .HasForeignKey("IntegrationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Interview", null)
+                    b.HasOne("Interview", "Interview")
                         .WithMany()
                         .HasForeignKey("InterviewId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Integration");
+
+                    b.Navigation("Interview");
                 });
 
             modelBuilder.Entity("Cv", b =>
                 {
-                    b.HasOne("Application", null)
+                    b.HasOne("Application", "Application")
                         .WithMany()
                         .HasForeignKey("ApplicationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Application");
                 });
 
             modelBuilder.Entity("Department", b =>
                 {
-                    b.HasOne("Employee", null)
+                    b.HasOne("Employee", "Manager")
                         .WithMany()
                         .HasForeignKey("ManagerId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Manager");
                 });
 
             modelBuilder.Entity("Employee", b =>
                 {
-                    b.HasOne("Department", null)
-                        .WithMany()
+                    b.HasOne("Department", "Department")
+                        .WithMany("Employees")
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Position", null)
-                        .WithMany()
+                    b.HasOne("Position", "Position")
+                        .WithMany("Employees")
                         .HasForeignKey("PositionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Department");
+
+                    b.Navigation("Position");
                 });
 
             modelBuilder.Entity("Interview", b =>
                 {
-                    b.HasOne("Application", null)
+                    b.HasOne("Application", "Application")
                         .WithMany()
                         .HasForeignKey("ApplicationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Application");
                 });
 
             modelBuilder.Entity("InterviewEvaluation", b =>
                 {
-                    b.HasOne("Employee", null)
+                    b.HasOne("Employee", "Evaluator")
                         .WithMany()
                         .HasForeignKey("EvaluatorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Interview", null)
-                        .WithMany()
+                    b.HasOne("Interview", "Interview")
+                        .WithMany("Evaluations")
                         .HasForeignKey("InterviewId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Evaluator");
+
+                    b.Navigation("Interview");
                 });
 
             modelBuilder.Entity("InterviewParticipant", b =>
                 {
-                    b.HasOne("Employee", null)
+                    b.HasOne("Employee", "Employee")
                         .WithMany()
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Interview", null)
-                        .WithMany()
+                    b.HasOne("Interview", "Interview")
+                        .WithMany("Participants")
                         .HasForeignKey("InterviewId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Employee");
+
+                    b.Navigation("Interview");
                 });
 
             modelBuilder.Entity("Job", b =>
                 {
-                    b.HasOne("Department", null)
+                    b.HasOne("Department", "Department")
                         .WithMany()
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Employee", null)
+                    b.HasOne("Employee", "HiringManager")
                         .WithMany()
                         .HasForeignKey("HiringManagerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Position", null)
+                    b.HasOne("Position", "Position")
                         .WithMany()
                         .HasForeignKey("PositionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("RecruitmentRequirement", null)
+                    b.HasOne("RecruitmentRequirement", "Requirement")
                         .WithMany()
                         .HasForeignKey("RequirementId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Department");
+
+                    b.Navigation("HiringManager");
+
+                    b.Navigation("Position");
+
+                    b.Navigation("Requirement");
                 });
 
             modelBuilder.Entity("JobPublication", b =>
                 {
-                    b.HasOne("Integration", null)
+                    b.HasOne("Integration", "Integration")
                         .WithMany()
                         .HasForeignKey("IntegrationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Job", null)
+                    b.HasOne("Job", "Job")
                         .WithMany()
                         .HasForeignKey("JobId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Integration");
+
+                    b.Navigation("Job");
                 });
 
             modelBuilder.Entity("Offer", b =>
                 {
-                    b.HasOne("Application", null)
+                    b.HasOne("Application", "Application")
                         .WithMany()
                         .HasForeignKey("ApplicationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Integration", null)
+                    b.HasOne("Integration", "Integration")
                         .WithMany()
                         .HasForeignKey("IntegrationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Employee", null)
+                    b.HasOne("Employee", "Recruiter")
                         .WithMany()
                         .HasForeignKey("RecruiterId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Template", null)
+                    b.HasOne("Template", "Template")
                         .WithMany()
                         .HasForeignKey("TemplateId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Application");
+
+                    b.Navigation("Integration");
+
+                    b.Navigation("Recruiter");
+
+                    b.Navigation("Template");
                 });
 
             modelBuilder.Entity("Onboarding", b =>
                 {
-                    b.HasOne("Integration", null)
+                    b.HasOne("Integration", "Integration")
                         .WithMany()
                         .HasForeignKey("IntegrationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Offer", null)
+                    b.HasOne("Offer", "Offer")
                         .WithMany()
                         .HasForeignKey("OfferId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Template", null)
+                    b.HasOne("Template", "Template")
                         .WithMany()
                         .HasForeignKey("TemplateId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Integration");
+
+                    b.Navigation("Offer");
+
+                    b.Navigation("Template");
                 });
 
             modelBuilder.Entity("OnboardingTask", b =>
                 {
-                    b.HasOne("Onboarding", null)
+                    b.HasOne("Onboarding", "Onboarding")
                         .WithMany()
                         .HasForeignKey("OnboardingId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("TemplateTask", null)
+                    b.HasOne("TemplateTask", "TemplateTask")
                         .WithMany()
                         .HasForeignKey("TemplateTaskId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Onboarding");
+
+                    b.Navigation("TemplateTask");
                 });
 
             modelBuilder.Entity("Position", b =>
                 {
-                    b.HasOne("Department", null)
-                        .WithMany()
+                    b.HasOne("Department", "Department")
+                        .WithMany("Positions")
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Department");
                 });
 
             modelBuilder.Entity("RecruitmentRequirement", b =>
                 {
-                    b.HasOne("Department", null)
+                    b.HasOne("Department", "Department")
                         .WithMany()
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Employee", null)
+                    b.HasOne("Employee", "HiringManager")
                         .WithMany()
                         .HasForeignKey("HiringManagerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Position", null)
+                    b.HasOne("Position", "Position")
                         .WithMany()
                         .HasForeignKey("PositionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Department");
+
+                    b.Navigation("HiringManager");
+
+                    b.Navigation("Position");
                 });
 
             modelBuilder.Entity("TemplateTask", b =>
                 {
-                    b.HasOne("Template", null)
-                        .WithMany()
+                    b.HasOne("Template", "Template")
+                        .WithMany("Tasks")
                         .HasForeignKey("TemplateId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Template");
                 });
 
             modelBuilder.Entity("UserAccount", b =>
@@ -1409,6 +1488,40 @@ namespace _.Migrations
                     b.Navigation("Employee");
 
                     b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("ApplicationSource", b =>
+                {
+                    b.Navigation("Applications");
+                });
+
+            modelBuilder.Entity("Candidate", b =>
+                {
+                    b.Navigation("Applications");
+                });
+
+            modelBuilder.Entity("Department", b =>
+                {
+                    b.Navigation("Employees");
+
+                    b.Navigation("Positions");
+                });
+
+            modelBuilder.Entity("Interview", b =>
+                {
+                    b.Navigation("Evaluations");
+
+                    b.Navigation("Participants");
+                });
+
+            modelBuilder.Entity("Position", b =>
+                {
+                    b.Navigation("Employees");
+                });
+
+            modelBuilder.Entity("Template", b =>
+                {
+                    b.Navigation("Tasks");
                 });
 #pragma warning restore 612, 618
         }

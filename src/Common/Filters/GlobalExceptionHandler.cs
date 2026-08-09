@@ -11,13 +11,6 @@ public sealed class GlobalExceptionHandler(
         Exception exception,
         CancellationToken cancellationToken)
     {
-        logger.LogError(
-            exception,
-            "Unhandled exception for {Method} {Path}. TraceId: {TraceId}",
-            httpContext.Request.Method,
-            httpContext.Request.Path,
-            httpContext.TraceIdentifier);
-
         var problem = exception switch
         {
             NotFoundException ex => new ProblemDetails
@@ -72,6 +65,16 @@ public sealed class GlobalExceptionHandler(
 
         problem.Extensions["traceId"] =
             httpContext.TraceIdentifier;
+
+        if (problem.Status == StatusCodes.Status500InternalServerError)
+        {
+            logger.LogError(
+                exception,
+                "Unhandled exception for {Method} {Path}. TraceId: {TraceId}",
+                httpContext.Request.Method,
+                httpContext.Request.Path,
+                httpContext.TraceIdentifier);
+        }
 
         httpContext.Response.StatusCode =
             problem.Status!.Value;

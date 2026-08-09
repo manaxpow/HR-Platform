@@ -7,7 +7,7 @@ public class JobPublicationConfiguration : IEntityTypeConfiguration<JobPublicati
     public void Configure(EntityTypeBuilder<JobPublication> builder)
     {
         builder.HasKey(x => x.Id);
-        builder.HasOne<Job>().WithMany().HasForeignKey(x => x.JobId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasOne<Integration>().WithMany().HasForeignKey(x => x.IntegrationId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Job).WithMany().HasForeignKey(x => x.JobId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Integration).WithMany().HasForeignKey(x => x.IntegrationId).OnDelete(DeleteBehavior.Restrict);
     }
 }

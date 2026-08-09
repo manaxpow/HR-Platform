@@ -65,4 +65,14 @@ public class PositionRepository : IPositionRepository
         _context.Positions.Update(position);
         await _context.SaveChangesAsync();
     }
+
+    public async Task<bool> ExistsByCodeAsync(string code)
+    {
+        return await _context.Positions.AnyAsync(p => p.Code == code);
+    }
+
+    public async Task<bool> ExistsAsync(Guid id)
+    {
+        return await _context.Positions.AnyAsync(p => p.Id == id);
+    }
 }

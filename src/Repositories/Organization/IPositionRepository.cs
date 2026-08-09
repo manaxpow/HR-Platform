@@ -11,4 +11,8 @@ public interface IPositionRepository
     Task<Position> CreateAsync(Position position);
 
     Task UpdateAsync(Position position);
+
+    Task<bool> ExistsByCodeAsync(string code);
+
+    Task<bool> ExistsAsync(Guid id);
 }

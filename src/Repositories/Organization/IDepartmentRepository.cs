@@ -11,4 +11,8 @@ public interface IDepartmentRepository
     Task<Department> CreateAsync(Department department);
 
     Task UpdateAsync(Department department);
+
+    Task<bool> ExistsByCodeAsync(string code);
+
+    Task<bool> ExistsAsync(Guid id);
 }

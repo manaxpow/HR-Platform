@@ -72,4 +72,14 @@ public class DepartmentRepository : IDepartmentRepository
         _context.Departments.Update(department);
         await _context.SaveChangesAsync();
     }
+
+    public async Task<bool> ExistsByCodeAsync(string code)
+    {
+        return await _context.Departments.AnyAsync(d => d.Code == code);
+    }
+
+    public async Task<bool> ExistsAsync(Guid id)
+    {
+        return await _context.Departments.AnyAsync(d => d.Id == id);
+    }
 }

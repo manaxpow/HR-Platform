@@ -78,4 +78,14 @@ public class EmployeeRepository : IEmployeeRepository
         _context.Employees.Update(employee);
         await _context.SaveChangesAsync();
     }
+
+    public async Task<bool> ExistsByCodeOrEmailAsync(string employeeCode, string workEmail)
+    {
+        return await _context.Employees.AnyAsync(e => e.EmployeeCode == employeeCode || e.WorkEmail == workEmail);
+    }
+
+    public async Task<bool> ExistsAsync(Guid id)
+    {
+        return await _context.Employees.AnyAsync(e => e.Id == id);
+    }
 }

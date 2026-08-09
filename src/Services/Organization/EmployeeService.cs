@@ -6,10 +6,14 @@ using System.Threading.Tasks;
 public class EmployeeService : IEmployeeService
 {
     private readonly IEmployeeRepository _employeeRepository;
+    private readonly IDepartmentRepository _departmentRepository;
+    private readonly IPositionRepository _positionRepository;
 
-    public EmployeeService(IEmployeeRepository employeeRepository)
+    public EmployeeService(IEmployeeRepository employeeRepository, IDepartmentRepository departmentRepository, IPositionRepository positionRepository)
     {
         _employeeRepository = employeeRepository;
+        _departmentRepository = departmentRepository;
+        _positionRepository = positionRepository;
     }
 
     public async Task<PagedResult<EmployeeResponse>> GetEmployeesAsync(string? search, Guid? departmentId, Guid? positionId, string? status, int page, int pageSize)
@@ -38,6 +42,24 @@ public class EmployeeService : IEmployeeService
 
     public async Task<EmployeeResponse> CreateEmployeeAsync(CreateEmployeeRequest request)
     {
+        var exists = await _employeeRepository.ExistsByCodeOrEmailAsync(request.EmployeeCode, request.WorkEmail);
+        if (exists)
+        {
+            throw new ArgumentException($"Employee with code '{request.EmployeeCode}' or email '{request.WorkEmail}' already exists.");
+        }
+
+        var departmentExists = await _departmentRepository.ExistsAsync(request.DepartmentId);
+        if (!departmentExists)
+        {
+            throw new ArgumentException($"Department with ID {request.DepartmentId} does not exist.");
+        }
+
+        var positionExists = await _positionRepository.ExistsAsync(request.PositionId);
+        if (!positionExists)
+        {
+            throw new ArgumentException($"Position with ID {request.PositionId} does not exist.");
+        }
+
         var employee = new Employee
         {
             Id = Guid.NewGuid(),
@@ -65,6 +87,18 @@ public class EmployeeService : IEmployeeService
         if (employee == null)
         {
             throw new KeyNotFoundException($"Employee with ID {id} not found.");
+        }
+
+        var departmentExists = await _departmentRepository.ExistsAsync(request.DepartmentId);
+        if (!departmentExists)
+        {
+            throw new ArgumentException($"Department with ID {request.DepartmentId} does not exist.");
+        }
+
+        var positionExists = await _positionRepository.ExistsAsync(request.PositionId);
+        if (!positionExists)
+        {
+            throw new ArgumentException($"Position with ID {request.PositionId} does not exist.");
         }
 
         employee.DepartmentId = request.DepartmentId;

@@ -6,10 +6,12 @@ using System.Threading.Tasks;
 public class PositionService : IPositionService
 {
     private readonly IPositionRepository _positionRepository;
+    private readonly IDepartmentRepository _departmentRepository;
 
-    public PositionService(IPositionRepository positionRepository)
+    public PositionService(IPositionRepository positionRepository, IDepartmentRepository departmentRepository)
     {
         _positionRepository = positionRepository;
+        _departmentRepository = departmentRepository;
     }
 
     public async Task<PagedResult<PositionResponse>> GetPositionsAsync(Guid? departmentId, string? search, bool? status, int page, int pageSize)
@@ -27,6 +29,18 @@ public class PositionService : IPositionService
 
     public async Task<PositionResponse> CreatePositionAsync(CreatePositionRequest request)
     {
+        var exists = await _positionRepository.ExistsByCodeAsync(request.Code);
+        if (exists)
+        {
+            throw new ArgumentException($"Position with code '{request.Code}' already exists.");
+        }
+
+        var departmentExists = await _departmentRepository.ExistsAsync(request.DepartmentId);
+        if (!departmentExists)
+        {
+            throw new ArgumentException($"Department with ID {request.DepartmentId} does not exist.");
+        }
+
         var position = new Position
         {
             Id = Guid.NewGuid(),
@@ -49,6 +63,12 @@ public class PositionService : IPositionService
         if (position == null)
         {
             throw new KeyNotFoundException($"Position with ID {id} not found.");
+        }
+
+        var departmentExists = await _departmentRepository.ExistsAsync(request.DepartmentId);
+        if (!departmentExists)
+        {
+            throw new ArgumentException($"Department with ID {request.DepartmentId} does not exist.");
         }
 
         position.DepartmentId = request.DepartmentId;

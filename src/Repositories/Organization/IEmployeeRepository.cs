@@ -11,4 +11,8 @@ public interface IEmployeeRepository
     Task<Employee> CreateAsync(Employee employee);
 
     Task UpdateAsync(Employee employee);
+
+    Task<bool> ExistsByCodeOrEmailAsync(string employeeCode, string workEmail);
+
+    Task<bool> ExistsAsync(Guid id);
 }

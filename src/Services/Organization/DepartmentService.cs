@@ -6,10 +6,12 @@ using System.Threading.Tasks;
 public class DepartmentService : IDepartmentService
 {
     private readonly IDepartmentRepository _departmentRepository;
+    private readonly IEmployeeRepository _employeeRepository;
 
-    public DepartmentService(IDepartmentRepository departmentRepository)
+    public DepartmentService(IDepartmentRepository departmentRepository, IEmployeeRepository employeeRepository)
     {
         _departmentRepository = departmentRepository;
+        _employeeRepository = employeeRepository;
     }
 
     public async Task<PagedResult<DepartmentResponse>> GetDepartmentsAsync(string? search, bool? status, int page, int pageSize)
@@ -38,6 +40,20 @@ public class DepartmentService : IDepartmentService
 
     public async Task<DepartmentResponse> CreateDepartmentAsync(CreateDepartmentRequest request)
     {
+        var exists = await _departmentRepository.ExistsByCodeAsync(request.Code);
+        if (exists)
+        {
+            throw new ArgumentException($"Department with code '{request.Code}' already exists.");
+        }
+
+        if (request.ManagerId.HasValue)
+        {
+            var managerExists = await _employeeRepository.ExistsAsync(request.ManagerId.Value);
+            if (!managerExists)
+            {
+                throw new ArgumentException($"Manager with ID {request.ManagerId.Value} does not exist.");
+            }
+        }
         var department = new Department
         {
             Id = Guid.NewGuid(),
@@ -60,6 +76,15 @@ public class DepartmentService : IDepartmentService
         if (department == null)
         {
             throw new KeyNotFoundException($"Department with ID {id} not found.");
+        }
+
+        if (request.ManagerId.HasValue)
+        {
+            var managerExists = await _employeeRepository.ExistsAsync(request.ManagerId.Value);
+            if (!managerExists)
+            {
+                throw new ArgumentException($"Manager with ID {request.ManagerId.Value} does not exist.");
+            }
         }
 
         department.ManagerId = request.ManagerId;
@@ -88,3 +113,4 @@ public class DepartmentService : IDepartmentService
         };
     }
 }
+

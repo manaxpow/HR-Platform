@@ -13,7 +13,9 @@ public class AuthRepository : IAuthRepository
 
     public Task<UserAccount?> GetByUsernameAsync(string username)
     {
-        return _dbContext.UserAccounts.FirstOrDefaultAsync(u => u.Username == username);
+        return _dbContext.UserAccounts
+            .Include(u => u.Role)
+            .FirstOrDefaultAsync(u => u.Username == username);
     }
 
     public async Task<UserAccount?> GetByIdAsync(Guid id)
@@ -23,7 +25,9 @@ public class AuthRepository : IAuthRepository
 
     public Task<UserAccount?> GetByRefreshTokenAsync(string refreshToken)
     {
-        return _dbContext.UserAccounts.FirstOrDefaultAsync(u => u.RefreshToken == refreshToken);
+        return _dbContext.UserAccounts
+            .Include(u => u.Role)
+            .FirstOrDefaultAsync(u => u.RefreshToken == refreshToken);
     }
 
     public async Task UpdateAsync(UserAccount user)

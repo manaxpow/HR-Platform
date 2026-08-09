@@ -7,7 +7,7 @@ public class Department
     [Key]
     public Guid Id { get; set; }
 
-    public Guid ManagerId { get; set; }
+    public Guid? ManagerId { get; set; }
 
     public string Name { get; set; } = string.Empty;
 

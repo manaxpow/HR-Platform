@@ -8,7 +8,7 @@ public class UserAccountConfiguration : IEntityTypeConfiguration<UserAccount>
     {
         builder.HasKey(x => x.Id);
         builder.Property(x => x.RefreshToken).HasMaxLength(256);
-        builder.HasOne<Employee>().WithMany().HasForeignKey(x => x.EmployeeId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasOne<Role>().WithMany().HasForeignKey(x => x.RoleId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Employee).WithMany().HasForeignKey(x => x.EmployeeId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Role).WithMany().HasForeignKey(x => x.RoleId).OnDelete(DeleteBehavior.Restrict);
     }
 }

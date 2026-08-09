@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 public class UserAccount
@@ -8,8 +6,10 @@ public class UserAccount
     public Guid Id { get; set; }
 
     public Guid EmployeeId { get; set; }
+    public Employee? Employee { get; set; }
 
     public Guid RoleId { get; set; }
+    public Role? Role { get; set; }
 
     public string Username { get; set; } = string.Empty;
 

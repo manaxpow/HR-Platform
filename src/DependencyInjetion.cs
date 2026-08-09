@@ -7,6 +7,20 @@ public static class DependencyInjetion
         services.AddScoped<IAuthRepository, AuthRepository>();
         services.AddScoped<IAuthService, AuthService>();
 
+        // Role
+        services.AddScoped<IRoleRepository, RoleRepository>();
+        services.AddScoped<IRoleService, RoleService>();
+
+        // Organization
+        services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+        services.AddScoped<IDepartmentService, DepartmentService>();
+
+        services.AddScoped<IPositionRepository, PositionRepository>();
+        services.AddScoped<IPositionService, PositionService>();
+
+        services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+        services.AddScoped<IEmployeeService, EmployeeService>();
+
         return services;
     }
 }

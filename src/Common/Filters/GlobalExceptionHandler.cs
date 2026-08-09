@@ -11,13 +11,6 @@ public sealed class GlobalExceptionHandler(
         Exception exception,
         CancellationToken cancellationToken)
     {
-        logger.LogError(
-            exception,
-            "Unhandled exception for {Method} {Path}. TraceId: {TraceId}",
-            httpContext.Request.Method,
-            httpContext.Request.Path,
-            httpContext.TraceIdentifier);
-
         var problem = exception switch
         {
             NotFoundException ex => new ProblemDetails
@@ -42,6 +35,27 @@ public sealed class GlobalExceptionHandler(
                 Detail = ex.Message,
             },
 
+            KeyNotFoundException ex => new ProblemDetails
+            {
+                Status = StatusCodes.Status404NotFound,
+                Title = "Resource not found",
+                Detail = ex.Message,
+            },
+
+            UnauthorizedAccessException ex => new ProblemDetails
+            {
+                Status = StatusCodes.Status403Forbidden,
+                Title = "Forbidden",
+                Detail = ex.Message,
+            },
+
+            ArgumentException ex => new ProblemDetails
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Bad request",
+                Detail = ex.Message,
+            },
+
             _ => new ProblemDetails
             {
                 Status = StatusCodes.Status500InternalServerError,
@@ -51,6 +65,16 @@ public sealed class GlobalExceptionHandler(
 
         problem.Extensions["traceId"] =
             httpContext.TraceIdentifier;
+
+        if (problem.Status == StatusCodes.Status500InternalServerError)
+        {
+            logger.LogError(
+                exception,
+                "Unhandled exception for {Method} {Path}. TraceId: {TraceId}",
+                httpContext.Request.Method,
+                httpContext.Request.Path,
+                httpContext.TraceIdentifier);
+        }
 
         httpContext.Response.StatusCode =
             problem.Status!.Value;

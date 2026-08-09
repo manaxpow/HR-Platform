@@ -7,7 +7,13 @@ public class Department
     [Key]
     public Guid Id { get; set; }
 
-    public Guid ManagerId { get; set; }
+    public Guid? ManagerId { get; set; }
+
+    public Employee? Manager { get; set; }
+
+    public ICollection<Employee> Employees { get; set; } = new List<Employee>();
+
+    public ICollection<Position> Positions { get; set; } = new List<Position>();
 
     public string Name { get; set; } = string.Empty;
 

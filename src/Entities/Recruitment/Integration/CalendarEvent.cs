@@ -9,7 +9,11 @@ public class CalendarEvent
 
     public Guid InterviewId { get; set; }
 
+    public Interview Interview { get; set; } = null!;
+
     public Guid IntegrationId { get; set; }
+
+    public Integration Integration { get; set; } = null!;
 
     public string ExternalEventId { get; set; } = string.Empty;
 

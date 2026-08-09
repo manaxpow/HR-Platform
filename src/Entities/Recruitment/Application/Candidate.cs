@@ -7,6 +7,8 @@ public class Candidate
     [Key]
     public Guid Id { get; set; }
 
+    public ICollection<Application> Applications { get; set; } = new List<Application>();
+
     public string FirstName { get; set; } = string.Empty;
 
     public string LastName { get; set; } = string.Empty;

@@ -9,7 +9,11 @@ public class OnboardingTask
 
     public Guid OnboardingId { get; set; }
 
+    public Onboarding Onboarding { get; set; } = null!;
+
     public Guid TemplateTaskId { get; set; }
+
+    public TemplateTask TemplateTask { get; set; } = null!;
 
     public string Title { get; set; } = string.Empty;
 

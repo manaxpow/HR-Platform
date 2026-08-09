@@ -9,7 +9,11 @@ public class InterviewParticipant
 
     public Guid InterviewId { get; set; }
 
+    public Interview Interview { get; set; } = null!;
+
     public Guid EmployeeId { get; set; }
+
+    public Employee Employee { get; set; } = null!;
 
     public string ParticipantRole { get; set; } = string.Empty;
 

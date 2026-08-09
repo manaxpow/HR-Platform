@@ -1,23 +1,20 @@
-using System;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 
 public class AuthService : IAuthService
 {
     private readonly IAuthRepository _authRepository;
+    private readonly IRoleRepository _roleRepository;
     private readonly IConfiguration _configuration;
     private readonly ILogger<AuthService> _logger;
 
-    public AuthService(IAuthRepository authRepository, IConfiguration configuration, ILogger<AuthService> logger)
+    public AuthService(IAuthRepository authRepository, IRoleRepository roleRepository, IConfiguration configuration, ILogger<AuthService> logger)
     {
         _authRepository = authRepository;
+        _roleRepository = roleRepository;
         _configuration = configuration;
         _logger = logger;
     }
@@ -128,7 +125,7 @@ public class AuthService : IAuthService
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(ClaimTypes.Name, user.Username),
                 new Claim(ClaimTypes.Email, user.Email),
-                new Claim(ClaimTypes.Role, user.RoleId.ToString()),
+                new Claim(ClaimTypes.Role, user.Role.Name),
             }),
             Expires = DateTime.UtcNow.AddMinutes(jwtOptions.AccessTokenExpirationMinutes),
             Issuer = jwtOptions.Issuer,

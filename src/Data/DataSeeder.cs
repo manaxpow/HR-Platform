@@ -6,9 +6,11 @@ public static class DataSeeder
 {
     public static void SeedData(this ModelBuilder modelBuilder)
     {
+        var staticDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
         // 1. Roles
         var adminRoleId = Guid.Parse("11111111-1111-1111-1111-111111111111");
-        var userRoleId = Guid.Parse("22222222-2222-2222-2222-222222222222");
+        var hrRoleId = Guid.Parse("22222222-2222-2222-2222-222222222222");
 
         modelBuilder.Entity<Role>().HasData(
             new Role
@@ -17,33 +19,34 @@ public static class DataSeeder
                 Name = "Admin",
                 Description = "System Administrator",
                 IsActive = true,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow,
+                CreatedAt = staticDate,
+                UpdatedAt = staticDate,
             },
             new Role
             {
-                Id = userRoleId,
-                Name = "User",
-                Description = "Regular User",
+                Id = hrRoleId,
+                Name = "HR",
+                Description = "Human Resources",
                 IsActive = true,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow,
+                CreatedAt = staticDate,
+                UpdatedAt = staticDate,
             });
 
         // 2. Departments
         var itDepartmentId = Guid.Parse("33333333-3333-3333-3333-333333333333");
+        var adminEmployeeId = Guid.Parse("55555555-5555-5555-5555-555555555555");
 
         modelBuilder.Entity<Department>().HasData(
             new Department
             {
                 Id = itDepartmentId,
-                ManagerId = Guid.Empty,
+                ManagerId = null,
                 Name = "IT Department",
                 Code = "IT",
                 Description = "Information Technology",
                 IsActive = true,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow,
+                CreatedAt = staticDate,
+                UpdatedAt = staticDate,
             });
 
         // 3. Positions
@@ -58,13 +61,11 @@ public static class DataSeeder
                 Code = "SYSADMIN",
                 Description = "System Administrator",
                 IsActive = true,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow,
+                CreatedAt = staticDate,
+                UpdatedAt = staticDate,
             });
 
         // 4. Employees
-        var adminEmployeeId = Guid.Parse("55555555-5555-5555-5555-555555555555");
-
         modelBuilder.Entity<Employee>().HasData(
             new Employee
             {
@@ -76,11 +77,11 @@ public static class DataSeeder
                 LastName = "System",
                 WorkEmail = "admin@system.local",
                 Phone = "1234567890",
-                HireDate = DateTime.UtcNow,
+                HireDate = staticDate,
                 EmploymentType = "Full-Time",
                 Status = "Active",
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow,
+                CreatedAt = staticDate,
+                UpdatedAt = staticDate,
             });
 
         // 5. UserAccounts
@@ -94,13 +95,13 @@ public static class DataSeeder
                 RoleId = adminRoleId,
                 Username = "admin",
                 Email = "admin@system.local",
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
+                PasswordHash = "$2a$11$.4tMKGhPjw/nquX8naqfeuIdf7YSElDmlBqA5Quwouf9GhuIw2pei", // "admin"
                 AuthProvider = "Local",
                 ProviderUserId = string.Empty,
                 IsActive = true,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow,
-                LastLoginAt = DateTime.UtcNow,
+                CreatedAt = staticDate,
+                UpdatedAt = staticDate,
+                LastLoginAt = staticDate,
             });
     }
 }

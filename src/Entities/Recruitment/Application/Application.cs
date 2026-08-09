@@ -9,11 +9,19 @@ public class Application
 
     public Guid CandidateId { get; set; }
 
+    public Candidate Candidate { get; set; } = null!;
+
     public Guid JobId { get; set; }
+
+    public Job Job { get; set; } = null!;
 
     public Guid SourceId { get; set; }
 
+    public ApplicationSource Source { get; set; } = null!;
+
     public Guid OwnerId { get; set; }
+
+    public Employee Owner { get; set; } = null!;
 
     public string Stage { get; set; } = string.Empty;
 

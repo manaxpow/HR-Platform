@@ -7,7 +7,7 @@ public class InterviewEvaluationConfiguration : IEntityTypeConfiguration<Intervi
     public void Configure(EntityTypeBuilder<InterviewEvaluation> builder)
     {
         builder.HasKey(x => x.Id);
-        builder.HasOne<Interview>().WithMany().HasForeignKey(x => x.InterviewId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasOne<Employee>().WithMany().HasForeignKey(x => x.EvaluatorId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Interview).WithMany(x => x.Evaluations).HasForeignKey(x => x.InterviewId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne(x => x.Evaluator).WithMany().HasForeignKey(x => x.EvaluatorId).OnDelete(DeleteBehavior.Restrict);
     }
 }

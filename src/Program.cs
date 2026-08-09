@@ -17,6 +17,8 @@ builder.Services.AddJwtAuthentication(builder.Configuration);
 
 builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 
+builder.Services.AddDependencyInjetion(builder.Configuration);
+
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<ValidationFilterAttribute>();
@@ -34,7 +36,6 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 var app = builder.Build();
 
-app.UseSerilogRequestLogging();
 app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.

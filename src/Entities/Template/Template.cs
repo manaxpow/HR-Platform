@@ -7,6 +7,8 @@ public class Template
     [Key]
     public Guid Id { get; set; }
 
+    public ICollection<TemplateTask> Tasks { get; set; } = new List<TemplateTask>();
+
     public string Name { get; set; } = string.Empty;
 
     public string Type { get; set; } = string.Empty;

@@ -42,4 +42,51 @@ public class RecruitmentRequirement
     public DateTime CreatedAt { get; set; }
 
     public DateTime UpdatedAt { get; set; }
+
+    public string? ApprovalNotes { get; private set; }
+
+    public string? RejectionReason { get; private set; }
+
+    public string? ClosureNotes { get; private set; }
+
+    public void Approve(string? notes)
+    {
+        if (Status != "Pending")
+        {
+            throw new InvalidOperationException("Only pending requirements can be approved.");
+        }
+
+        Status = "Approved";
+        ApprovalNotes = notes;
+        UpdatedAt = DateTime.UtcNow;
+    }
+
+    public void Reject(string reason)
+    {
+        if (Status != "Pending")
+        {
+            throw new InvalidOperationException("Only pending requirements can be rejected.");
+        }
+
+        if (string.IsNullOrWhiteSpace(reason))
+        {
+            throw new ArgumentException("Rejection reason is required.");
+        }
+
+        Status = "Rejected";
+        RejectionReason = reason;
+        UpdatedAt = DateTime.UtcNow;
+    }
+
+    public void Close(string? notes)
+    {
+        if (Status == "Closed")
+        {
+            throw new InvalidOperationException("Requirement is already closed.");
+        }
+
+        Status = "Closed";
+        ClosureNotes = notes;
+        UpdatedAt = DateTime.UtcNow;
+    }
 }

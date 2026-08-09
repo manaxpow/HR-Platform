@@ -56,6 +56,13 @@ public sealed class GlobalExceptionHandler(
                 Detail = ex.Message,
             },
 
+            InvalidOperationException ex => new ProblemDetails
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Invalid operation",
+                Detail = ex.Message,
+            },
+
             _ => new ProblemDetails
             {
                 Status = StatusCodes.Status500InternalServerError,

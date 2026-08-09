@@ -54,6 +54,7 @@ public class DepartmentService : IDepartmentService
                 throw new ArgumentException($"Manager with ID {request.ManagerId.Value} does not exist.");
             }
         }
+
         var department = new Department
         {
             Id = Guid.NewGuid(),
@@ -113,4 +114,3 @@ public class DepartmentService : IDepartmentService
         };
     }
 }
-

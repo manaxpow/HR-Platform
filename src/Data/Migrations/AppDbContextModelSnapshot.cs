@@ -266,6 +266,16 @@ namespace _.Migrations
                             IsActive = true,
                             Name = "IT Department",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-7777-7777-7777-777777777777"),
+                            Code = "HR",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Human Resources",
+                            IsActive = true,
+                            Name = "HR Department",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -342,6 +352,22 @@ namespace _.Migrations
                             Status = "Active",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             WorkEmail = "admin@system.local"
+                        },
+                        new
+                        {
+                            Id = new Guid("99999999-9999-9999-9999-999999999999"),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DepartmentId = new Guid("77777777-7777-7777-7777-777777777777"),
+                            EmployeeCode = "EMP002",
+                            EmploymentType = "Full-Time",
+                            FirstName = "Manager",
+                            HireDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            LastName = "HR",
+                            Phone = "0987654321",
+                            PositionId = new Guid("88888888-8888-8888-8888-888888888888"),
+                            Status = "Active",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            WorkEmail = "hr@system.local"
                         });
                 });
 
@@ -869,6 +895,17 @@ namespace _.Migrations
                             IsActive = true,
                             Title = "System Admin",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("88888888-8888-8888-8888-888888888888"),
+                            Code = "HRM",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DepartmentId = new Guid("77777777-7777-7777-7777-777777777777"),
+                            Description = "Human Resources Manager",
+                            IsActive = true,
+                            Title = "HR Manager",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -877,6 +914,12 @@ namespace _.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<string>("ApprovalNotes")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClosureNotes")
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -910,6 +953,9 @@ namespace _.Migrations
 
                     b.Property<string>("ReasonForHiring")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RejectionReason")
                         .HasColumnType("text");
 
                     b.Property<string>("Status")
@@ -1137,6 +1183,21 @@ namespace _.Migrations
                             RoleId = new Guid("11111111-1111-1111-1111-111111111111"),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Username = "admin"
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
+                            AuthProvider = "Local",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "hr@system.local",
+                            EmployeeId = new Guid("99999999-9999-9999-9999-999999999999"),
+                            IsActive = true,
+                            LastLoginAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PasswordHash = "$2a$11$.4tMKGhPjw/nquX8naqfeuIdf7YSElDmlBqA5Quwouf9GhuIw2pei",
+                            ProviderUserId = "",
+                            RoleId = new Guid("22222222-2222-2222-2222-222222222222"),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Username = "hr"
                         });
                 });
 

@@ -42,6 +42,27 @@ public sealed class GlobalExceptionHandler(
                 Detail = ex.Message,
             },
 
+            KeyNotFoundException ex => new ProblemDetails
+            {
+                Status = StatusCodes.Status404NotFound,
+                Title = "Resource not found",
+                Detail = ex.Message,
+            },
+
+            UnauthorizedAccessException ex => new ProblemDetails
+            {
+                Status = StatusCodes.Status403Forbidden,
+                Title = "Forbidden",
+                Detail = ex.Message,
+            },
+
+            ArgumentException ex => new ProblemDetails
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Bad request",
+                Detail = ex.Message,
+            },
+
             _ => new ProblemDetails
             {
                 Status = StatusCodes.Status500InternalServerError,

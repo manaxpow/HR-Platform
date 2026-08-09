@@ -1,4 +1,4 @@
-﻿# HR Platform Feature Map
+# HR Platform Feature Map
 
 [Figma Design](https://www.figma.com/design/zdmEvaHXfHBNyfO5F5zDxh/HR-Platform?node-id=0-1&p=f&t=5rI3iaCBTB84RRuS-0)
 
@@ -161,21 +161,47 @@ flowchart LR
     %% =====================================================
     %% PEOPLE
     %% =====================================================
+
     HR --> People["People"]
 
+    %% Employee Management
     People --> EmployeeManagement["Employee Management"]
+
+    EmployeeManagement --> AddEmployee["Add Employee"]
     EmployeeManagement --> EmployeeDetail["Employee Detail"]
 
-    People --> OrganizationChart["Organization Chart"]
+    EmployeeDetail --> PersonalInformation["Personal Information"]
+    EmployeeDetail --> EmploymentInformation["Employment Information"]
+    EmployeeDetail --> EmployeeDocuments["Documents"]
+    EmployeeDetail --> EmployeeHistory["Employment History"]
 
-    People --> DepartmentManagement["Department Management"]
+
+    %% Organization Management
+    People --> OrganizationManagement["Organization Management"]
+
+    OrganizationManagement --> OrganizationChart["Organization Chart View"]
+
+    OrganizationManagement --> DepartmentManagement["Department Management"]
     DepartmentManagement --> DepartmentDetail["Department Detail"]
 
-    People --> PositionManagement["Position Management"]
+    OrganizationManagement --> PositionManagement["Position Management"]
     PositionManagement --> PositionDetail["Position Detail"]
 
-    People --> EmployeeDocuments["Employee Documents"]
-    People --> CompanyPolicies["Company Policies"]
+
+    %% Employee Lifecycle
+    People --> EmployeeLifecycle["Employee Lifecycle Management"]
+
+    EmployeeLifecycle --> TransferEmployee["Transfer Employee"]
+    EmployeeLifecycle --> PromoteEmployee["Promote Employee"]
+    EmployeeLifecycle --> ChangePosition["Change Position"]
+    EmployeeLifecycle --> TerminateEmployee["Terminate Employee"]
+
+
+    %% Document Management
+    People --> DocumentManagement["Document Management"]
+
+    DocumentManagement --> EmployeeDocumentManagement["Employee Documents"]
+    DocumentManagement --> CompanyPolicies["Company Policies"]
 
 
     %% =====================================================
@@ -395,7 +421,7 @@ flowchart LR
 
 
     %% MAIN / MANAGEMENT PAGES
-    class EmployeeManagement,DepartmentManagement,PositionManagement mainScreen;
+    class EmployeeManagement,OrganizationManagement,EmployeeLifecycle,DocumentManagement mainScreen;
 
     class RecruitmentManagement,Integration,TemplateManagement mainScreen;
 
@@ -415,7 +441,7 @@ flowchart LR
 
 
     %% SUB SCREENS
-    class OrganizationChart,EmployeeDocuments,CompanyPolicies subScreen;
+    class EmployeeDetail,OrganizationChart,DepartmentManagement,PositionManagement,EmployeeDocumentManagement,CompanyPolicies subScreen;
 
     class JobManagement,ApplicationManagement,RequirementManagement,OfferManagement,OnboardingManagement,ScheduleManagement,ProcessInterview subScreen;
 
@@ -437,7 +463,7 @@ flowchart LR
 
 
     %% DETAIL PAGES
-    class EmployeeDetail,DepartmentDetail,PositionDetail detail;
+    class DepartmentDetail,PositionDetail,EmploymentInformation,PersonalInformation,EmployeeDocuments,EmployeeHistory detail;
 
     class AttendanceDetail,LeaveDetail detail;
 
@@ -451,7 +477,7 @@ flowchart LR
 
 
     %% ACTION / POPUP / FLOW
-    class GenerateRecruitmentContentAI,PublicJobAI,AutoFilterAI,TransformCVApplication action;
+    class AddEmployee,TransferEmployee,PromoteEmployee,ChangePosition,TerminateEmployee,GenerateRecruitmentContentAI,PublicJobAI,AutoFilterAI,TransformCVApplication action;
 
     class AddRequirement,SendOffer,SendOnboarding,AddSchedule action;
 

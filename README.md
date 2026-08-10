@@ -161,47 +161,57 @@ flowchart LR
     %% =====================================================
     %% PEOPLE
     %% =====================================================
-
     HR --> People["People"]
 
-    %% Employee Management
+    %% Employee Management - MAIN PAGE
     People --> EmployeeManagement["Employee Management"]
 
+    EmployeeManagement --> EmployeeList["Employee List"]
     EmployeeManagement --> AddEmployee["Add Employee"]
     EmployeeManagement --> EmployeeDetail["Employee Detail"]
 
+    %% Employee Detail - INFORMATION
     EmployeeDetail --> PersonalInformation["Personal Information"]
     EmployeeDetail --> EmploymentInformation["Employment Information"]
     EmployeeDetail --> EmployeeDocuments["Documents"]
     EmployeeDetail --> EmployeeHistory["Employment History"]
+    EmployeeDetail --> UpdateEmployee["Update Employee"]
 
 
-    %% Organization Management
+    %% Organization Management - MAIN PAGE
     People --> OrganizationManagement["Organization Management"]
 
-    OrganizationManagement --> OrganizationChart["Organization Chart View"]
-
+    OrganizationManagement --> OrganizationChart["Organization Chart"]
     OrganizationManagement --> DepartmentManagement["Department Management"]
-    DepartmentManagement --> DepartmentDetail["Department Detail"]
-
     OrganizationManagement --> PositionManagement["Position Management"]
+
+    %% Department - INFORMATION
+    DepartmentManagement --> DepartmentList["Department List"]
+    DepartmentManagement --> DepartmentDetail["Department Detail"]
+    DepartmentManagement --> AddDepartment["Add Department"]
+
+    %% Position - INFORMATION
+    PositionManagement --> PositionList["Position List"]
     PositionManagement --> PositionDetail["Position Detail"]
+    PositionManagement --> AddPosition["Add Position"]
 
 
-    %% Employee Lifecycle
+    %% Employee Lifecycle - MAIN PAGE
     People --> EmployeeLifecycle["Employee Lifecycle Management"]
 
+    EmployeeLifecycle --> EmployeeChanges["Employee Changes"]
     EmployeeLifecycle --> TransferEmployee["Transfer Employee"]
     EmployeeLifecycle --> PromoteEmployee["Promote Employee"]
     EmployeeLifecycle --> ChangePosition["Change Position"]
     EmployeeLifecycle --> TerminateEmployee["Terminate Employee"]
 
 
-    %% Document Management
+    %% Document Management - MAIN PAGE
     People --> DocumentManagement["Document Management"]
 
     DocumentManagement --> EmployeeDocumentManagement["Employee Documents"]
     DocumentManagement --> CompanyPolicies["Company Policies"]
+    DocumentManagement --> DocumentSearch["Search / Filter"]
 
 
     %% =====================================================
@@ -225,28 +235,34 @@ flowchart LR
 
 
     %% Job
+    JobManagement --> JobList["Job List"]
     JobManagement --> GenerateRecruitmentContentAI["AI Generate Recruitment Content"]
     JobManagement --> PublicJobAI["Public Job With AI"]
 
 
     %% Application
+    ApplicationManagement --> ApplicationList["Application List"]
     ApplicationManagement --> AutoFilterAI["Auto Filter With AI"]
     ApplicationManagement --> TransformCVApplication["Transform CV to Application"]
 
 
     %% Requirement
+    RequirementManagement --> RequirementList["Requirement List"]
     RequirementManagement --> AddRequirement["Add Requirement"]
 
 
     %% Offer
+    OfferManagement --> OfferList["Offer List"]
     OfferManagement --> SendOffer["Send Offer"]
 
 
     %% Onboarding
+    OnboardingManagement --> OnboardingList["Onboarding List"]
     OnboardingManagement --> SendOnboarding["Send Onboarding"]
 
 
     %% Schedule
+    ScheduleManagement --> ScheduleList["Schedule List"]
     ScheduleManagement --> AddSchedule["Add Schedule"]
 
 
@@ -256,6 +272,7 @@ flowchart LR
 
 
     %% Template
+    TemplateManagement --> TemplateList["Template List"]
     TemplateManagement --> AddTemplate["Add Template"]
 
 
@@ -265,12 +282,16 @@ flowchart LR
     HR --> TimeAttendance["Time & Attendance"]
 
     TimeAttendance --> AttendanceManagement["Attendance Management"]
+    AttendanceManagement --> AttendanceList["Attendance List"]
     AttendanceManagement --> AttendanceDetail["Attendance Detail"]
 
     TimeAttendance --> LeaveManagement["Leave Management"]
+    LeaveManagement --> LeaveList["Leave Request List"]
     LeaveManagement --> LeaveDetail["Leave Request Detail"]
 
     TimeAttendance --> ShiftManagement["Shift Management"]
+    ShiftManagement --> ShiftList["Shift List"]
+
     TimeAttendance --> Clock["Clock In / Clock Out"]
 
 
@@ -279,23 +300,26 @@ flowchart LR
     %% =====================================================
     HR --> Tracking["Tracking"]
 
+    %% Main Page
     Tracking --> TrackingManagement["Tracking Management"]
 
-    Tracking --> TimeTracking["Time Tracking"]
+    %% Information inside Tracking Management
+    TrackingManagement --> TrackingStatistics["Tracking Statistics"]
+    TrackingManagement --> TrackingFilter["Search / Filter"]
+    TrackingManagement --> EmployeeTrackingList["Employee Tracking List"]
 
-    Tracking --> TimesheetManagement["Timesheet Management"]
-    TimesheetManagement --> TimesheetDetail["Timesheet Detail"]
+    %% Select Employee
+    EmployeeTrackingList --> EmployeeTrackingDetail["Employee Tracking Detail"]
 
-    Tracking --> ActivityMonitoring["Activity Monitoring"]
-    ActivityMonitoring --> ActivityDetail["Activity Detail"]
+    %% Employee Tracking Detail Sections
+    EmployeeTrackingDetail --> TrackingOverview["Overview"]
+    EmployeeTrackingDetail --> TimeTimesheet["Time & Timesheet"]
+    EmployeeTrackingDetail --> EmployeeActivity["Activity"]
+    EmployeeTrackingDetail --> EmployeeScreenshots["Screenshots"]
+    EmployeeTrackingDetail --> EmployeeProductivity["Productivity"]
+    EmployeeTrackingDetail --> EmployeeLocation["Location / GPS"]
 
-    Tracking --> Screenshots["Screenshots"]
 
-    Tracking --> Productivity["Productivity"]
-    Productivity --> ProductivityDetail["Productivity Detail"]
-
-    Tracking --> GPSTracking["GPS Tracking"]
-    GPSTracking --> LocationHistory["Employee Location History"]
 
 
     %% =====================================================
@@ -304,6 +328,7 @@ flowchart LR
     HR --> Projects["Projects"]
 
     Projects --> ProjectManagement["Project Management"]
+    ProjectManagement --> ProjectList["Project List"]
     ProjectManagement --> ProjectDetail["Project Detail"]
 
     Projects --> TaskManagement["Task Management"]
@@ -326,14 +351,17 @@ flowchart LR
     Performance --> PerformanceManagement["Performance Management"]
 
     Performance --> GoalManagement["Goal Management"]
+    GoalManagement --> GoalList["Goal List"]
     GoalManagement --> GoalDetail["Goal Detail"]
 
     Performance --> ReviewManagement["Review Management"]
+    ReviewManagement --> ReviewList["Review List"]
     ReviewManagement --> ReviewDetail["Review Detail"]
 
     Performance --> Feedback["Feedback"]
 
     Performance --> OneOnOne["1-on-1 Meetings"]
+    OneOnOne --> OneOnOneList["Meeting List"]
     OneOnOne --> OneOnOneDetail["Meeting Detail"]
 
     Performance --> PerformanceInsights["Performance Insights"]
@@ -350,10 +378,10 @@ flowchart LR
     PayrollRun --> PayrollDetail["Payroll Detail"]
 
     Payroll --> PayslipManagement["Payslip Management"]
+    PayslipManagement --> PayslipList["Payslip List"]
     PayslipManagement --> PayslipDetail["Payslip Detail"]
 
     Payroll --> BenefitManagement["Benefit Management"]
-
     Payroll --> PayrollReports["Payroll Reports"]
 
 
@@ -363,7 +391,6 @@ flowchart LR
     HR --> Reports["Reports & Analytics"]
 
     Reports --> AnalyticsDashboard["Analytics Dashboard"]
-
     Reports --> ReportsCenter["Reports Center"]
 
     ReportsCenter --> RecruitmentReports["Recruitment Reports"]
@@ -399,90 +426,146 @@ flowchart LR
     %% STYLES
     %% =====================================================
 
+    %% ROOT
     classDef root fill:#1E3A8A,color:#FFFFFF,stroke:#172554,stroke-width:3px,font-weight:bold;
 
+    %% MODULE
     classDef module fill:#DBEAFE,color:#1E3A8A,stroke:#2563EB,stroke-width:2px,font-weight:bold;
 
-    classDef mainScreen fill:#FCE7F3,color:#831843,stroke:#EC4899,stroke-width:2px,font-weight:bold;
+    %% PINK = MAIN PAGE
+    classDef mainPage fill:#FCE7F3,color:#831843,stroke:#EC4899,stroke-width:2px,font-weight:bold;
 
-    classDef subScreen fill:#FEF3C7,color:#78350F,stroke:#D97706,stroke-width:1.5px,font-weight:bold;
+    %% YELLOW = SUB PAGE
+    classDef subPage fill:#FEF3C7,color:#78350F,stroke:#D97706,stroke-width:1.5px,font-weight:bold;
 
-    classDef detail fill:#FFFFFF,color:#1F2937,stroke:#94A3B8,stroke-width:1px;
+    %% WHITE = INFORMATION / DETAIL / SECTION
+    classDef info fill:#FFFFFF,color:#1F2937,stroke:#94A3B8,stroke-width:1px;
 
+    %% ACTION / POPUP
     classDef action fill:#FFF7D6,color:#78350F,stroke:#F59E0B,stroke-width:1px,stroke-dasharray:5 3;
 
 
+    %% =====================================================
     %% ROOT
+    %% =====================================================
     class HR root;
 
 
+    %% =====================================================
     %% MODULES
+    %% =====================================================
     class Dashboard,People,Recruitment,TimeAttendance,Tracking,Projects,Performance,Payroll,Reports,Administration,Account module;
 
 
-    %% MAIN / MANAGEMENT PAGES
-    class EmployeeManagement,OrganizationManagement,EmployeeLifecycle,DocumentManagement mainScreen;
+    %% =====================================================
+    %% MAIN PAGES - PINK
+    %% =====================================================
 
-    class RecruitmentManagement,Integration,TemplateManagement mainScreen;
+    class EmployeeManagement,OrganizationManagement,EmployeeLifecycle,DocumentManagement mainPage;
 
-    class AttendanceManagement,LeaveManagement,ShiftManagement mainScreen;
+    class RecruitmentManagement,Integration,TemplateManagement mainPage;
 
-    class TrackingManagement,TimesheetManagement mainScreen;
+    class AttendanceManagement,LeaveManagement,ShiftManagement mainPage;
 
-    class ProjectManagement,TaskManagement mainScreen;
+    class TrackingManagement mainPage;
 
-    class PerformanceManagement,GoalManagement,ReviewManagement mainScreen;
+    class ProjectManagement,TaskManagement mainPage;
 
-    class PayrollManagement,PayrollRun,PayslipManagement,BenefitManagement mainScreen;
+    class PerformanceManagement,GoalManagement,ReviewManagement mainPage;
 
-    class ReportsCenter,AnalyticsDashboard mainScreen;
+    class PayrollManagement,PayrollRun,PayslipManagement,BenefitManagement mainPage;
 
-    class UserManagement,RolesPermissions,CompanySettings,SystemSettings mainScreen;
+    class ReportsCenter,AnalyticsDashboard mainPage;
 
-
-    %% SUB SCREENS
-    class EmployeeDetail,OrganizationChart,DepartmentManagement,PositionManagement,EmployeeDocumentManagement,CompanyPolicies subScreen;
-
-    class JobManagement,ApplicationManagement,RequirementManagement,OfferManagement,OnboardingManagement,ScheduleManagement,ProcessInterview subScreen;
-
-    class IntegrationDetail subScreen;
-
-    class Clock subScreen;
-
-    class TimeTracking,ActivityMonitoring,Screenshots,Productivity,GPSTracking subScreen;
-
-    class TaskBoard,MyTasks,TimesheetApproval,ProjectReports subScreen;
-
-    class Feedback,OneOnOne,PerformanceInsights subScreen;
-
-    class PayrollReports subScreen;
-
-    class RecruitmentReports,AttendanceReports,TrackingReports,ProjectAnalytics,PerformanceReports,PayrollAnalytics subScreen;
-
-    class MyProfile,Security,NotificationSettings subScreen;
+    class UserManagement,RolesPermissions,CompanySettings,SystemSettings mainPage;
 
 
-    %% DETAIL PAGES
-    class DepartmentDetail,PositionDetail,EmploymentInformation,PersonalInformation,EmployeeDocuments,EmployeeHistory detail;
+    %% =====================================================
+    %% SUB PAGES - YELLOW
+    %% =====================================================
 
-    class AttendanceDetail,LeaveDetail detail;
+    class EmployeeDetail,DepartmentManagement,PositionManagement subPage;
 
-    class TimesheetDetail,ActivityDetail,ProductivityDetail,LocationHistory detail;
+    class JobManagement,ApplicationManagement,RequirementManagement,OfferManagement,OnboardingManagement,ScheduleManagement,ProcessInterview subPage;
 
-    class ProjectDetail,TaskDetail,ProjectTimesheetDetail detail;
+    class IntegrationDetail subPage;
 
-    class GoalDetail,ReviewDetail,OneOnOneDetail detail;
+    class Clock subPage;
 
-    class PayrollDetail,PayslipDetail detail;
+    class EmployeeTrackingDetail subPage;
+
+    class TaskBoard,MyTasks,TimesheetApproval,ProjectReports subPage;
+
+    class Feedback,OneOnOne,PerformanceInsights subPage;
+
+    class PayrollReports subPage;
+
+    class RecruitmentReports,AttendanceReports,TrackingReports,ProjectAnalytics,PerformanceReports,PayrollAnalytics subPage;
+
+    class MyProfile,Security,NotificationSettings subPage;
 
 
+    %% =====================================================
+    %% INFORMATION / DETAIL / SECTION - WHITE
+    %% =====================================================
+
+    %% Employee
+    class EmployeeList,PersonalInformation,EmploymentInformation,EmployeeDocuments,EmployeeHistory info;
+
+    %% Organization
+    class OrganizationChart,DepartmentList,DepartmentDetail,PositionList,PositionDetail info;
+
+    %% Employee Lifecycle
+    class EmployeeChanges,TransferEmployee,PromoteEmployee,ChangePosition,TerminateEmployee info;
+
+    %% Documents
+    class EmployeeDocumentManagement,CompanyPolicies,DocumentSearch info;
+
+    %% Recruitment
+    class JobList,ApplicationList,RequirementList,OfferList,OnboardingList,ScheduleList,TemplateList info;
+
+    %% Attendance
+    class AttendanceList,AttendanceDetail,LeaveList,LeaveDetail,ShiftList info;
+
+    %% Tracking Management
+    class TrackingStatistics,TrackingFilter,EmployeeTrackingList info;
+
+    %% Employee Tracking Detail
+    class TrackingOverview,TimeTimesheet,EmployeeActivity,EmployeeScreenshots,EmployeeProductivity,EmployeeLocation info;
+
+
+
+    %% Projects
+    class ProjectList,ProjectDetail,TaskDetail,ProjectTimesheetDetail info;
+
+    %% Performance
+    class GoalList,GoalDetail,ReviewList,ReviewDetail,OneOnOneList,OneOnOneDetail info;
+
+    %% Payroll
+    class PayrollDetail,PayslipList,PayslipDetail info;
+
+
+    %% =====================================================
     %% ACTION / POPUP / FLOW
-    class AddEmployee,TransferEmployee,PromoteEmployee,ChangePosition,TerminateEmployee,GenerateRecruitmentContentAI,PublicJobAI,AutoFilterAI,TransformCVApplication action;
+    %% =====================================================
+
+    class AddEmployee,UpdateEmployee,AddDepartment,AddPosition action;
+
+    class GenerateRecruitmentContentAI,PublicJobAI,AutoFilterAI,TransformCVApplication action;
 
     class AddRequirement,SendOffer,SendOnboarding,AddSchedule action;
 
     class ConfigIntegration,AddTemplate action;
 ```
+
+### Pages / Screens Summary
+
+| Color | Description | Count |
+| :--- | :--- | :---: |
+| 🩷 **Main Page** | Main Screen / Management Screen | 26 |
+| 🟨 **Sub Page** | Sub Screen | 30 |
+| **Total Screens** | (Main + Sub) | **56** |
+
 
 ## Usecase Highlevel
 
